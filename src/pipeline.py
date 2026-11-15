@@ -85,6 +85,16 @@ def fit_standardisation(train):
     return mean, std, int(small.sum())
 
 
+def fit_standardisation_6dp(train):
+    """fit_standardisation rounded to 6 decimals, exactly the numbers stored in
+    results/feature_stats.json. Every fold uses this, so fold 0 sees the same statistics
+    as the v1 runs (E2) that read them from that file."""
+    mean, std, n_small = fit_standardisation(train)
+    mean, std = mean.round(6), std.round(6)
+    assert (std > 0).all(), "a standard deviation rounds to 0"
+    return mean, std, n_small
+
+
 def standardise(feats, mean, std):
     return (feats - mean) / std
 
@@ -135,9 +145,9 @@ def model_input(feats, mean, std, T, up_axis, angle_rad=0.0):
 def main():
     up_axis, T, rot = qc_settings()
     train, val = load_split("train"), load_split("val")
-    mean, std, n_small = fit_standardisation(train)
+    mean, std, n_small = fit_standardisation_6dp(train)
     STATS.write_text(json.dumps({"source": "training sequences, canonical, 60 fps",
-                                 "mean": mean.round(6).tolist(), "std": std.round(6).tolist(),
+                                 "mean": mean.tolist(), "std": std.tolist(),
                                  "features_with_std_below_1e-8": n_small}, indent=1))
     print(f"Loaded train {len(train)}, val {len(val)} sequences (cached in data/cache/)")
     print(f"Settings from QC: up axis {up_axis}, T = {T}, rotation range ±{rot}°")

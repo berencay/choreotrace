@@ -51,6 +51,17 @@ def test_rotation_keeps_vertical_and_lengths():
     assert np.allclose(np.linalg.norm(r, axis=2), np.linalg.norm(p, axis=2)), "lengths kept"
 
 
+def test_rounded_stats_survive_the_json_file():
+    """Fold 0 must use exactly the numbers that feature_stats.json stores (E2 check)."""
+    import json
+    from src.pipeline import fit_standardisation_6dp
+    rng = np.random.default_rng(3)
+    train = [("n", "g", "d", "c", rng.normal(2.0, 3.0, size=(50, 54)).astype(np.float32))]
+    mean, std, _ = fit_standardisation_6dp(train)
+    back = json.loads(json.dumps({"mean": mean.tolist(), "std": std.tolist()}))
+    assert np.array_equal(np.array(back["mean"]), mean) and np.array_equal(np.array(back["std"]), std)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

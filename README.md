@@ -1,6 +1,6 @@
 # DanceMatch: performer-invariant choreography retrieval (AIST++)
 
-**Status: QC done (stages A–C), protocol v1 frozen.** No model trained, no evaluation run; test files touched only by QC counts.
+**Status: protocol v2** (v1 + Amendment A1: 7-fold group cross-validation, DTW window selection). QC done; DTW validation baseline run. No learned model trained yet; test files touched only by QC counts and locked in code. Decisions and runs: `EXPERIMENTS.md`.
 
 ## Step 1: feasibility check (names only)
 
@@ -58,3 +58,4 @@ training choreographies only. Exit code 0: all criteria pass; 1: a criterion fai
     different-code video showed a different move.
   - Found: 8 move names occur in more than one genre; handled in PROTOCOL.md.
 - **15 Nov 2026, PROTOCOL.md frozen as v1** (commit `6e0cb79`, git tag `protocol-v1`) before any motion file was opened. Experiment log: `EXPERIMENTS.md`.
+- **16 Nov 2026, protocol v2** (git tag `protocol-v2`): Amendment A1 adopted before any learned model was trained (see PROTOCOL.md, deviation log).
