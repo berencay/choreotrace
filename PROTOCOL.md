@@ -626,4 +626,6 @@ by a rule that runs on training or validation data before the test run.
 
 ## Deviation log
 
-(empty)
+| Date | Section | Change | Reason | Before or after seeing results? |
+|---|---|---|---|---|
+| 2026-11-15 | §4 anti-alias filter | Box width w = round(N / T) is raised to the next odd number when even | §4 requires a **centred** moving average; an even width shifts the signal by half a frame. Found by a unit test on a synthetic sine | Before any model run; no validation or test result exists |

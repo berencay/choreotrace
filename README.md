@@ -1,6 +1,6 @@
 # DanceMatch: performer-invariant choreography retrieval (AIST++)
 
-**Status: protocol v1 frozen.** No motion file opened, no model trained, no evaluation run.
+**Status: QC done (stages A–C), protocol v1 frozen.** No model trained, no evaluation run; test files touched only by QC counts.
 
 ## Step 1: feasibility check (names only)
 
