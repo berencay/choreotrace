@@ -1,0 +1,992 @@
+{
+  "sequences_kept": 1363,
+  "basic_sequences": 1166,
+  "basic_choreographies": 100,
+  "choreographies_with_2plus_dancers": 100,
+  "dancers_per_choreography": {
+    "gBR_ch01": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch02": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch03": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch04": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch05": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch06": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch07": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch08": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch09": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gBR_ch10": [
+      "d04",
+      "d05",
+      "d06"
+    ],
+    "gHO_ch01": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch02": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch03": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch04": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch05": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch06": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch07": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch08": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch09": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gHO_ch10": [
+      "d19",
+      "d20",
+      "d21"
+    ],
+    "gJB_ch01": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch02": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch03": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch04": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch05": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch06": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch07": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch08": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch09": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJB_ch10": [
+      "d07",
+      "d08",
+      "d09"
+    ],
+    "gJS_ch01": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch02": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch03": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch04": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch05": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch06": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch07": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch08": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch09": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gJS_ch10": [
+      "d01",
+      "d02",
+      "d03"
+    ],
+    "gKR_ch01": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch02": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch03": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch04": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch05": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch06": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch07": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch08": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch09": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gKR_ch10": [
+      "d28",
+      "d29",
+      "d30"
+    ],
+    "gLH_ch01": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch02": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch03": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch04": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch05": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch06": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch07": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch08": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch09": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLH_ch10": [
+      "d16",
+      "d17",
+      "d18"
+    ],
+    "gLO_ch01": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch02": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch03": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch04": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch05": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch06": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch07": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch08": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch09": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gLO_ch10": [
+      "d13",
+      "d14",
+      "d15"
+    ],
+    "gMH_ch01": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch02": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch03": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch04": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch05": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch06": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch07": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch08": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch09": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gMH_ch10": [
+      "d22",
+      "d23",
+      "d24"
+    ],
+    "gPO_ch01": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch02": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch03": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch04": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch05": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch06": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch07": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch08": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch09": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gPO_ch10": [
+      "d10",
+      "d11",
+      "d12"
+    ],
+    "gWA_ch01": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch02": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch03": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch04": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch05": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch06": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch07": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch08": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch09": [
+      "d25",
+      "d26",
+      "d27"
+    ],
+    "gWA_ch10": [
+      "d25",
+      "d26",
+      "d27"
+    ]
+  },
+  "tempi_per_choreography_and_dancer": {
+    "gBR_ch01_d04": 4,
+    "gBR_ch01_d05": 4,
+    "gBR_ch01_d06": 4,
+    "gBR_ch02_d04": 4,
+    "gBR_ch02_d05": 4,
+    "gBR_ch02_d06": 4,
+    "gBR_ch03_d04": 4,
+    "gBR_ch03_d05": 4,
+    "gBR_ch03_d06": 4,
+    "gBR_ch04_d04": 4,
+    "gBR_ch04_d05": 4,
+    "gBR_ch04_d06": 4,
+    "gBR_ch05_d04": 4,
+    "gBR_ch05_d05": 4,
+    "gBR_ch05_d06": 4,
+    "gBR_ch06_d04": 4,
+    "gBR_ch06_d05": 4,
+    "gBR_ch06_d06": 4,
+    "gBR_ch07_d04": 3,
+    "gBR_ch07_d05": 3,
+    "gBR_ch07_d06": 4,
+    "gBR_ch08_d04": 3,
+    "gBR_ch08_d05": 4,
+    "gBR_ch08_d06": 4,
+    "gBR_ch09_d04": 4,
+    "gBR_ch09_d05": 4,
+    "gBR_ch09_d06": 4,
+    "gBR_ch10_d04": 3,
+    "gBR_ch10_d05": 4,
+    "gBR_ch10_d06": 4,
+    "gHO_ch01_d19": 4,
+    "gHO_ch01_d20": 4,
+    "gHO_ch01_d21": 4,
+    "gHO_ch02_d19": 4,
+    "gHO_ch02_d20": 4,
+    "gHO_ch02_d21": 4,
+    "gHO_ch03_d19": 4,
+    "gHO_ch03_d20": 4,
+    "gHO_ch03_d21": 4,
+    "gHO_ch04_d19": 4,
+    "gHO_ch04_d20": 4,
+    "gHO_ch04_d21": 4,
+    "gHO_ch05_d19": 4,
+    "gHO_ch05_d20": 4,
+    "gHO_ch05_d21": 4,
+    "gHO_ch06_d19": 4,
+    "gHO_ch06_d20": 4,
+    "gHO_ch06_d21": 4,
+    "gHO_ch07_d19": 4,
+    "gHO_ch07_d20": 4,
+    "gHO_ch07_d21": 4,
+    "gHO_ch08_d19": 4,
+    "gHO_ch08_d20": 4,
+    "gHO_ch08_d21": 4,
+    "gHO_ch09_d19": 4,
+    "gHO_ch09_d20": 4,
+    "gHO_ch09_d21": 4,
+    "gHO_ch10_d19": 4,
+    "gHO_ch10_d20": 4,
+    "gHO_ch10_d21": 4,
+    "gJB_ch01_d07": 3,
+    "gJB_ch01_d08": 4,
+    "gJB_ch01_d09": 4,
+    "gJB_ch02_d07": 4,
+    "gJB_ch02_d08": 4,
+    "gJB_ch02_d09": 4,
+    "gJB_ch03_d07": 4,
+    "gJB_ch03_d08": 4,
+    "gJB_ch03_d09": 4,
+    "gJB_ch04_d07": 4,
+    "gJB_ch04_d08": 4,
+    "gJB_ch04_d09": 4,
+    "gJB_ch05_d07": 3,
+    "gJB_ch05_d08": 4,
+    "gJB_ch05_d09": 4,
+    "gJB_ch06_d07": 3,
+    "gJB_ch06_d08": 4,
+    "gJB_ch06_d09": 3,
+    "gJB_ch07_d07": 4,
+    "gJB_ch07_d08": 2,
+    "gJB_ch07_d09": 1,
+    "gJB_ch08_d07": 4,
+    "gJB_ch08_d08": 4,
+    "gJB_ch08_d09": 4,
+    "gJB_ch09_d07": 4,
+    "gJB_ch09_d08": 2,
+    "gJB_ch09_d09": 2,
+    "gJB_ch10_d07": 4,
+    "gJB_ch10_d08": 4,
+    "gJB_ch10_d09": 4,
+    "gJS_ch01_d01": 4,
+    "gJS_ch01_d02": 4,
+    "gJS_ch01_d03": 4,
+    "gJS_ch02_d01": 4,
+    "gJS_ch02_d02": 4,
+    "gJS_ch02_d03": 4,
+    "gJS_ch03_d01": 4,
+    "gJS_ch03_d02": 4,
+    "gJS_ch03_d03": 4,
+    "gJS_ch04_d01": 4,
+    "gJS_ch04_d02": 4,
+    "gJS_ch04_d03": 4,
+    "gJS_ch05_d01": 4,
+    "gJS_ch05_d02": 4,
+    "gJS_ch05_d03": 4,
+    "gJS_ch06_d01": 4,
+    "gJS_ch06_d02": 4,
+    "gJS_ch06_d03": 4,
+    "gJS_ch07_d01": 4,
+    "gJS_ch07_d02": 4,
+    "gJS_ch07_d03": 4,
+    "gJS_ch08_d01": 4,
+    "gJS_ch08_d02": 4,
+    "gJS_ch08_d03": 4,
+    "gJS_ch09_d01": 4,
+    "gJS_ch09_d02": 4,
+    "gJS_ch09_d03": 4,
+    "gJS_ch10_d01": 4,
+    "gJS_ch10_d02": 4,
+    "gJS_ch10_d03": 3,
+    "gKR_ch01_d28": 4,
+    "gKR_ch01_d29": 4,
+    "gKR_ch01_d30": 3,
+    "gKR_ch02_d28": 4,
+    "gKR_ch02_d29": 4,
+    "gKR_ch02_d30": 3,
+    "gKR_ch03_d28": 4,
+    "gKR_ch03_d29": 4,
+    "gKR_ch03_d30": 4,
+    "gKR_ch04_d28": 4,
+    "gKR_ch04_d29": 4,
+    "gKR_ch04_d30": 4,
+    "gKR_ch05_d28": 4,
+    "gKR_ch05_d29": 4,
+    "gKR_ch05_d30": 4,
+    "gKR_ch06_d28": 4,
+    "gKR_ch06_d29": 4,
+    "gKR_ch06_d30": 4,
+    "gKR_ch07_d28": 4,
+    "gKR_ch07_d29": 4,
+    "gKR_ch07_d30": 4,
+    "gKR_ch08_d28": 4,
+    "gKR_ch08_d29": 4,
+    "gKR_ch08_d30": 4,
+    "gKR_ch09_d28": 4,
+    "gKR_ch09_d29": 4,
+    "gKR_ch09_d30": 4,
+    "gKR_ch10_d28": 4,
+    "gKR_ch10_d29": 4,
+    "gKR_ch10_d30": 4,
+    "gLH_ch01_d16": 4,
+    "gLH_ch01_d17": 4,
+    "gLH_ch01_d18": 4,
+    "gLH_ch02_d16": 4,
+    "gLH_ch02_d17": 4,
+    "gLH_ch02_d18": 4,
+    "gLH_ch03_d16": 4,
+    "gLH_ch03_d17": 4,
+    "gLH_ch03_d18": 4,
+    "gLH_ch04_d16": 4,
+    "gLH_ch04_d17": 4,
+    "gLH_ch04_d18": 4,
+    "gLH_ch05_d16": 4,
+    "gLH_ch05_d17": 4,
+    "gLH_ch05_d18": 4,
+    "gLH_ch06_d16": 4,
+    "gLH_ch06_d17": 4,
+    "gLH_ch06_d18": 4,
+    "gLH_ch07_d16": 4,
+    "gLH_ch07_d17": 4,
+    "gLH_ch07_d18": 4,
+    "gLH_ch08_d16": 4,
+    "gLH_ch08_d17": 4,
+    "gLH_ch08_d18": 4,
+    "gLH_ch09_d16": 4,
+    "gLH_ch09_d17": 4,
+    "gLH_ch09_d18": 4,
+    "gLH_ch10_d16": 4,
+    "gLH_ch10_d17": 4,
+    "gLH_ch10_d18": 4,
+    "gLO_ch01_d13": 4,
+    "gLO_ch01_d14": 4,
+    "gLO_ch01_d15": 4,
+    "gLO_ch02_d13": 4,
+    "gLO_ch02_d14": 4,
+    "gLO_ch02_d15": 4,
+    "gLO_ch03_d13": 4,
+    "gLO_ch03_d14": 4,
+    "gLO_ch03_d15": 4,
+    "gLO_ch04_d13": 4,
+    "gLO_ch04_d14": 4,
+    "gLO_ch04_d15": 4,
+    "gLO_ch05_d13": 4,
+    "gLO_ch05_d14": 4,
+    "gLO_ch05_d15": 4,
+    "gLO_ch06_d13": 4,
+    "gLO_ch06_d14": 4,
+    "gLO_ch06_d15": 4,
+    "gLO_ch07_d13": 4,
+    "gLO_ch07_d14": 4,
+    "gLO_ch07_d15": 4,
+    "gLO_ch08_d13": 4,
+    "gLO_ch08_d14": 4,
+    "gLO_ch08_d15": 4,
+    "gLO_ch09_d13": 4,
+    "gLO_ch09_d14": 4,
+    "gLO_ch09_d15": 4,
+    "gLO_ch10_d13": 4,
+    "gLO_ch10_d14": 4,
+    "gLO_ch10_d15": 4,
+    "gMH_ch01_d22": 4,
+    "gMH_ch01_d23": 4,
+    "gMH_ch01_d24": 4,
+    "gMH_ch02_d22": 4,
+    "gMH_ch02_d23": 4,
+    "gMH_ch02_d24": 4,
+    "gMH_ch03_d22": 4,
+    "gMH_ch03_d23": 4,
+    "gMH_ch03_d24": 4,
+    "gMH_ch04_d22": 4,
+    "gMH_ch04_d23": 4,
+    "gMH_ch04_d24": 4,
+    "gMH_ch05_d22": 4,
+    "gMH_ch05_d23": 4,
+    "gMH_ch05_d24": 4,
+    "gMH_ch06_d22": 4,
+    "gMH_ch06_d23": 4,
+    "gMH_ch06_d24": 4,
+    "gMH_ch07_d22": 4,
+    "gMH_ch07_d23": 4,
+    "gMH_ch07_d24": 4,
+    "gMH_ch08_d22": 4,
+    "gMH_ch08_d23": 4,
+    "gMH_ch08_d24": 4,
+    "gMH_ch09_d22": 4,
+    "gMH_ch09_d23": 4,
+    "gMH_ch09_d24": 4,
+    "gMH_ch10_d22": 4,
+    "gMH_ch10_d23": 4,
+    "gMH_ch10_d24": 4,
+    "gPO_ch01_d10": 4,
+    "gPO_ch01_d11": 4,
+    "gPO_ch01_d12": 4,
+    "gPO_ch02_d10": 4,
+    "gPO_ch02_d11": 4,
+    "gPO_ch02_d12": 4,
+    "gPO_ch03_d10": 4,
+    "gPO_ch03_d11": 4,
+    "gPO_ch03_d12": 4,
+    "gPO_ch04_d10": 4,
+    "gPO_ch04_d11": 4,
+    "gPO_ch04_d12": 4,
+    "gPO_ch05_d10": 4,
+    "gPO_ch05_d11": 4,
+    "gPO_ch05_d12": 4,
+    "gPO_ch06_d10": 4,
+    "gPO_ch06_d11": 4,
+    "gPO_ch06_d12": 4,
+    "gPO_ch07_d10": 4,
+    "gPO_ch07_d11": 4,
+    "gPO_ch07_d12": 4,
+    "gPO_ch08_d10": 4,
+    "gPO_ch08_d11": 4,
+    "gPO_ch08_d12": 4,
+    "gPO_ch09_d10": 4,
+    "gPO_ch09_d11": 4,
+    "gPO_ch09_d12": 4,
+    "gPO_ch10_d10": 4,
+    "gPO_ch10_d11": 4,
+    "gPO_ch10_d12": 4,
+    "gWA_ch01_d25": 4,
+    "gWA_ch01_d26": 3,
+    "gWA_ch01_d27": 1,
+    "gWA_ch02_d25": 4,
+    "gWA_ch02_d26": 3,
+    "gWA_ch02_d27": 3,
+    "gWA_ch03_d25": 3,
+    "gWA_ch03_d26": 4,
+    "gWA_ch03_d27": 4,
+    "gWA_ch04_d25": 1,
+    "gWA_ch04_d26": 4,
+    "gWA_ch04_d27": 4,
+    "gWA_ch05_d25": 4,
+    "gWA_ch05_d26": 4,
+    "gWA_ch05_d27": 4,
+    "gWA_ch06_d25": 4,
+    "gWA_ch06_d26": 4,
+    "gWA_ch06_d27": 4,
+    "gWA_ch07_d25": 4,
+    "gWA_ch07_d26": 4,
+    "gWA_ch07_d27": 4,
+    "gWA_ch08_d25": 4,
+    "gWA_ch08_d26": 4,
+    "gWA_ch08_d27": 1,
+    "gWA_ch09_d25": 4,
+    "gWA_ch09_d26": 3,
+    "gWA_ch09_d27": 4,
+    "gWA_ch10_d25": 4,
+    "gWA_ch10_d26": 4,
+    "gWA_ch10_d27": 4
+  },
+  "split_choreographies": {
+    "train": 60,
+    "val": 10,
+    "test": 30
+  },
+  "split_genres": {
+    "train": 10,
+    "val": 10,
+    "test": 10
+  },
+  "split_sequences": {
+    "train": 703,
+    "val": 120,
+    "test": 343
+  },
+  "test_queries_with_cross_dancer_match": 343,
+  "val_queries_with_cross_dancer_match": 120,
+  "train_cross_dancer_positive_pairs": 2749,
+  "test_shortcut_floors": {
+    "random_recall_at_1": 0.0231,
+    "genre_only_recall_at_1": 0.3332,
+    "same_genre_negative_choreographies_per_query": 2.0
+  },
+  "note": "Cross-dancer retrieval on unseen choreographies; the test dancers also appear in training (on other choreographies), so this is not generalisation to unseen dancers.",
+  "per_genre": {
+    "gBR": {
+      "dancers": 3,
+      "sequences": 116,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gHO": {
+      "dancers": 3,
+      "sequences": 120,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gJB": {
+      "dancers": 3,
+      "sequences": 107,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gJS": {
+      "dancers": 3,
+      "sequences": 119,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gKR": {
+      "dancers": 3,
+      "sequences": 118,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gLH": {
+      "dancers": 3,
+      "sequences": 120,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gLO": {
+      "dancers": 3,
+      "sequences": 120,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gMH": {
+      "dancers": 3,
+      "sequences": 120,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gPO": {
+      "dancers": 3,
+      "sequences": 120,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    },
+    "gWA": {
+      "dancers": 3,
+      "sequences": 106,
+      "codes": 10,
+      "eligible_codes": 10,
+      "train": 6,
+      "val": 1,
+      "test": 3
+    }
+  },
+  "criteria": {
+    "1_shared_choreographies>=80": true,
+    "2a_train_choreographies>=60": true,
+    "2b_val_choreographies>=10_and_every_genre": true,
+    "2c_split_3test_1val_6train_in_every_genre": true,
+    "3_test_queries>=100": true,
+    "Q3_train_positive_pairs>=500": true
+  },
+  "criterion_4": "not checkable from names: official title list + visual sample check",
+  "visual_sample": {
+    "gBR_ch02": {
+      "same_code_other_dancers": [
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gBR_sBM_c01_d04_mBR0_ch02.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gBR_sBM_c01_d05_mBR0_ch02.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gBR_sBM_c01_d06_mBR2_ch02.mp4"
+      ],
+      "different_code_same_genre": {
+        "code": "gBR_ch05",
+        "video": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gBR_sBM_c01_d04_mBR0_ch05.mp4"
+      }
+    },
+    "gHO_ch01": {
+      "same_code_other_dancers": [
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gHO_sBM_c01_d19_mHO0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gHO_sBM_c01_d20_mHO0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gHO_sBM_c01_d21_mHO2_ch01.mp4"
+      ],
+      "different_code_same_genre": {
+        "code": "gHO_ch04",
+        "video": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gHO_sBM_c01_d19_mHO0_ch04.mp4"
+      }
+    },
+    "gJB_ch01": {
+      "same_code_other_dancers": [
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJB_sBM_c01_d07_mJB0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJB_sBM_c01_d08_mJB0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJB_sBM_c01_d09_mJB2_ch01.mp4"
+      ],
+      "different_code_same_genre": {
+        "code": "gJB_ch02",
+        "video": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJB_sBM_c01_d07_mJB0_ch02.mp4"
+      }
+    },
+    "gJS_ch01": {
+      "same_code_other_dancers": [
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJS_sBM_c01_d01_mJS0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJS_sBM_c01_d02_mJS0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJS_sBM_c01_d03_mJS2_ch01.mp4"
+      ],
+      "different_code_same_genre": {
+        "code": "gJS_ch02",
+        "video": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gJS_sBM_c01_d01_mJS0_ch02.mp4"
+      }
+    },
+    "gKR_ch01": {
+      "same_code_other_dancers": [
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gKR_sBM_c01_d28_mKR0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gKR_sBM_c01_d29_mKR0_ch01.mp4",
+        "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gKR_sBM_c01_d30_mKR2_ch01.mp4"
+      ],
+      "different_code_same_genre": {
+        "code": "gKR_ch03",
+        "video": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gKR_sBM_c01_d28_mKR0_ch03.mp4"
+      }
+    }
+  }
+}
