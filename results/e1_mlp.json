@@ -1,0 +1,36 @@
+{
+ "model": "mlp",
+ "lr": 0.0003,
+ "tau": 0.05,
+ "steps": 4000,
+ "provenance": {
+  "git_commit": "147d865e7e63abb9ae3918565debed9f46e3ae23",
+  "git_dirty": false,
+  "code_sha256": "bb91147b4405f09fc537183e2bda8fe026e4889bafb1788f587876b752c0839b",
+  "folds_sha256": "b68f45722e30e54bda95e5f19c4ee33ae1281796f87bf77b485243d046f5b664",
+  "qc_stage_b_sha256": "e92fe6e06b91cfbe11e18df00fab524550b297e41d5f0df0424575ad894d648e",
+  "data_train_sha256": "32c233230c288773ec75b51575914643547e9150c3fdf1a75f85e01337925526",
+  "data_val_sha256": "0533c203e5e76cb894c090f304f0e10c15ac9130bee3c9f96cd04329a35d129c",
+  "python": "3.13.5",
+  "numpy": "2.5.4",
+  "machine": "arm64"
+ },
+ "mAP_mean_0deg": 0.6031982053821698,
+ "angles": {
+  "15": {
+   "mAP_mean": 0.6026530377394235,
+   "diff_mean": -0.0005451676427463771,
+   "diff_se": 0.0029011278213702347,
+   "folds_better": 3,
+   "qualifies": false
+  },
+  "30": {
+   "mAP_mean": 0.6028872556112448,
+   "diff_mean": -0.00031094977092502703,
+   "diff_se": 0.0057487401708502155,
+   "folds_better": 4,
+   "qualifies": false
+  }
+ },
+ "chosen_rotation_deg": 0.0
+}

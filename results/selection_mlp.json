@@ -1,0 +1,94 @@
+{
+ "model": "mlp",
+ "label": "validation (used for selection)",
+ "provenance": {
+  "git_commit": "147d865e7e63abb9ae3918565debed9f46e3ae23",
+  "git_dirty": false,
+  "code_sha256": "bb91147b4405f09fc537183e2bda8fe026e4889bafb1788f587876b752c0839b",
+  "folds_sha256": "b68f45722e30e54bda95e5f19c4ee33ae1281796f87bf77b485243d046f5b664",
+  "qc_stage_b_sha256": "e92fe6e06b91cfbe11e18df00fab524550b297e41d5f0df0424575ad894d648e",
+  "data_train_sha256": "32c233230c288773ec75b51575914643547e9150c3fdf1a75f85e01337925526",
+  "data_val_sha256": "0533c203e5e76cb894c090f304f0e10c15ac9130bee3c9f96cd04329a35d129c",
+  "python": "3.13.5",
+  "numpy": "2.5.4",
+  "machine": "arm64"
+ },
+ "grid": {
+  "lr=0.0003,tau=0.05": {
+   "mAP_mean": 0.6028872556112448,
+   "mAP_sd": 0.08954413031021383,
+   "Hit@1_mean": 0.7600198700169721,
+   "best_step_median": 200.0
+  },
+  "lr=0.001,tau=0.05": {
+   "mAP_mean": 0.5883937404379377,
+   "mAP_sd": 0.08421841651032566,
+   "Hit@1_mean": 0.7452408491158007,
+   "best_step_median": 300.0
+  },
+  "lr=0.0003,tau=0.1": {
+   "mAP_mean": 0.5882437448598351,
+   "mAP_sd": 0.09261227823081764,
+   "Hit@1_mean": 0.7587862555893192,
+   "best_step_median": 200.0
+  },
+  "lr=0.001,tau=0.1": {
+   "mAP_mean": 0.581603133923584,
+   "mAP_sd": 0.08025227489799365,
+   "Hit@1_mean": 0.7442373676530812,
+   "best_step_median": 600.0
+  },
+  "lr=0.0003,tau=0.2": {
+   "mAP_mean": 0.5782663299565652,
+   "mAP_sd": 0.09314899265468589,
+   "Hit@1_mean": 0.7563330358443786,
+   "best_step_median": 300.0
+  },
+  "lr=0.003,tau=0.1": {
+   "mAP_mean": 0.5729102024153734,
+   "mAP_sd": 0.0692134256706171,
+   "Hit@1_mean": 0.7550699356305935,
+   "best_step_median": 1700.0
+  },
+  "lr=0.001,tau=0.2": {
+   "mAP_mean": 0.5688098628674039,
+   "mAP_sd": 0.097900549905695,
+   "Hit@1_mean": 0.7465148186685546,
+   "best_step_median": 200.0
+  },
+  "lr=0.003,tau=0.2": {
+   "mAP_mean": 0.5572990109206843,
+   "mAP_sd": 0.08232145491220004,
+   "Hit@1_mean": 0.7319417656016236,
+   "best_step_median": 500.0
+  },
+  "lr=0.003,tau=0.05": {
+   "mAP_mean": 0.5544664022442619,
+   "mAP_sd": 0.06492034729007422,
+   "Hit@1_mean": 0.7001509545957482,
+   "best_step_median": 900.0
+  }
+ },
+ "top2": [
+  "lr=0.0003,tau=0.05",
+  "lr=0.001,tau=0.05"
+ ],
+ "confirmation_mAP_mean_3seeds_7folds": {
+  "lr=0.0003,tau=0.05": 0.6013945276243404,
+  "lr=0.001,tau=0.05": 0.5862911937962817
+ },
+ "winner": {
+  "lr": 0.0003,
+  "tau": 0.05
+ },
+ "steps": 4000,
+ "budget_check": {
+  "folds_in_last_10pct": 0,
+  "extended_to_8000": false
+ },
+ "final_steps": 200,
+ "winner_on_grid_edge": [
+  "lr",
+  "tau"
+ ]
+}
