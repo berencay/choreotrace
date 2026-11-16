@@ -1,0 +1,95 @@
+{
+ "result": {
+  "model": "mlp",
+  "lr": 0.001,
+  "tau": 0.1,
+  "rotation_deg": 30.0,
+  "seed": 0,
+  "steps": 500,
+  "best_step": 300,
+  "best_mAP": 1.0,
+  "best": {
+   "step": 300,
+   "lr": 0.00034848,
+   "train_loss": 0.0271,
+   "train_batch_acc": 0.9997,
+   "Hit@1": 1.0,
+   "Hit@5": 1.0,
+   "mAP": 1.0,
+   "dead_relu": 0.0,
+   "floor_genre_Hit@1": 0.1677
+  },
+  "curve": [
+   {
+    "step": 100,
+    "lr": 0.00090635,
+    "train_loss": 0.6688,
+    "train_batch_acc": 0.8447,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 0.9916,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.1677
+   },
+   {
+    "step": 200,
+    "lr": 0.00065749,
+    "train_loss": 0.0708,
+    "train_batch_acc": 0.9947,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 0.9998,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.1677
+   },
+   {
+    "step": 300,
+    "lr": 0.00034848,
+    "train_loss": 0.0271,
+    "train_batch_acc": 0.9997,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 1.0,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.1677
+   },
+   {
+    "step": 400,
+    "lr": 9.735e-05,
+    "train_loss": 0.0173,
+    "train_batch_acc": 1.0,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 1.0,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.1677
+   },
+   {
+    "step": 500,
+    "lr": 1e-08,
+    "train_loss": 0.016,
+    "train_batch_acc": 1.0,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 1.0,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.1677
+   }
+  ],
+  "minutes_train": 0.122,
+  "minutes_eval": 0.001,
+  "device": "cpu (NumPy)",
+  "numpy": "2.5.4",
+  "machine": "arm64"
+ },
+ "checks": {
+  "every loss finite": true,
+  "loss falls (last 100 vs first 100 steps)": true,
+  "training retrieval mAP does not fall (step 500 >= step 100 - 0.01)": true,
+  "training retrieval Hit@1 above twice its genre-only floor": true,
+  "dead ReLU share below 50%": true
+ },
+ "pass": true,
+ "minutes": 0.12,
+ "estimated_minutes_per_run": 0.98
+}
