@@ -1,0 +1,322 @@
+{
+ "label": "validation (used for selection of the DTW window)",
+ "windows": {
+  "5%": {
+   "folds": {
+    "0": {
+     "queries": 120,
+     "Hit@1": 0.7417,
+     "Hit@5": 0.775,
+     "mAP": 0.5784,
+     "floor_random_Hit@1": 0.0101,
+     "floor_genre_Hit@1": 0.146,
+     "minutes": 0.16
+    },
+    "1": {
+     "queries": 116,
+     "Hit@1": 0.8448,
+     "Hit@5": 0.8966,
+     "mAP": 0.6891,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.1402,
+     "minutes": 0.15
+    },
+    "2": {
+     "queries": 118,
+     "Hit@1": 0.6695,
+     "Hit@5": 0.7458,
+     "mAP": 0.4043,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1433,
+     "minutes": 0.16
+    },
+    "3": {
+     "queries": 116,
+     "Hit@1": 0.7328,
+     "Hit@5": 0.7931,
+     "mAP": 0.4669,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.141,
+     "minutes": 0.15
+    },
+    "4": {
+     "queries": 118,
+     "Hit@1": 0.8051,
+     "Hit@5": 0.8644,
+     "mAP": 0.57,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1436,
+     "minutes": 0.16
+    },
+    "5": {
+     "queries": 119,
+     "Hit@1": 0.5378,
+     "Hit@5": 0.7647,
+     "mAP": 0.5266,
+     "floor_random_Hit@1": 0.01,
+     "floor_genre_Hit@1": 0.1448,
+     "minutes": 0.16
+    },
+    "6": {
+     "queries": 116,
+     "Hit@1": 0.7759,
+     "Hit@5": 0.8534,
+     "mAP": 0.5454,
+     "floor_random_Hit@1": 0.0098,
+     "floor_genre_Hit@1": 0.1409,
+     "minutes": 0.15
+    }
+   },
+   "Hit@1": {
+    "mean": 0.7297,
+    "sd": 0.1014
+   },
+   "Hit@5": {
+    "mean": 0.8133,
+    "sd": 0.0577
+   },
+   "mAP": {
+    "mean": 0.5401,
+    "sd": 0.09
+   }
+  },
+  "10%": {
+   "folds": {
+    "0": {
+     "queries": 120,
+     "Hit@1": 0.7833,
+     "Hit@5": 0.8333,
+     "mAP": 0.5965,
+     "floor_random_Hit@1": 0.0101,
+     "floor_genre_Hit@1": 0.146,
+     "minutes": 0.3
+    },
+    "1": {
+     "queries": 116,
+     "Hit@1": 0.8276,
+     "Hit@5": 0.9052,
+     "mAP": 0.6689,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.1402,
+     "minutes": 0.29
+    },
+    "2": {
+     "queries": 118,
+     "Hit@1": 0.6186,
+     "Hit@5": 0.7373,
+     "mAP": 0.3865,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1433,
+     "minutes": 0.29
+    },
+    "3": {
+     "queries": 116,
+     "Hit@1": 0.7155,
+     "Hit@5": 0.7845,
+     "mAP": 0.4602,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.141,
+     "minutes": 0.29
+    },
+    "4": {
+     "queries": 118,
+     "Hit@1": 0.7627,
+     "Hit@5": 0.8729,
+     "mAP": 0.5567,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1436,
+     "minutes": 0.29
+    },
+    "5": {
+     "queries": 119,
+     "Hit@1": 0.5798,
+     "Hit@5": 0.8067,
+     "mAP": 0.5403,
+     "floor_random_Hit@1": 0.01,
+     "floor_genre_Hit@1": 0.1448,
+     "minutes": 0.29
+    },
+    "6": {
+     "queries": 116,
+     "Hit@1": 0.7069,
+     "Hit@5": 0.8276,
+     "mAP": 0.5273,
+     "floor_random_Hit@1": 0.0098,
+     "floor_genre_Hit@1": 0.1409,
+     "minutes": 0.29
+    }
+   },
+   "Hit@1": {
+    "mean": 0.7135,
+    "sd": 0.0887
+   },
+   "Hit@5": {
+    "mean": 0.8239,
+    "sd": 0.0555
+   },
+   "mAP": {
+    "mean": 0.5338,
+    "sd": 0.0912
+   }
+  },
+  "20%": {
+   "folds": {
+    "0": {
+     "queries": 120,
+     "Hit@1": 0.7917,
+     "Hit@5": 0.85,
+     "mAP": 0.6235,
+     "floor_random_Hit@1": 0.0101,
+     "floor_genre_Hit@1": 0.146,
+     "minutes": 0.55
+    },
+    "1": {
+     "queries": 116,
+     "Hit@1": 0.8276,
+     "Hit@5": 0.9052,
+     "mAP": 0.6542,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.1402,
+     "minutes": 0.53
+    },
+    "2": {
+     "queries": 118,
+     "Hit@1": 0.5847,
+     "Hit@5": 0.7458,
+     "mAP": 0.3853,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1433,
+     "minutes": 0.54
+    },
+    "3": {
+     "queries": 116,
+     "Hit@1": 0.7155,
+     "Hit@5": 0.7931,
+     "mAP": 0.4685,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.141,
+     "minutes": 0.53
+    },
+    "4": {
+     "queries": 118,
+     "Hit@1": 0.7373,
+     "Hit@5": 0.839,
+     "mAP": 0.5391,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1436,
+     "minutes": 0.54
+    },
+    "5": {
+     "queries": 119,
+     "Hit@1": 0.5798,
+     "Hit@5": 0.8151,
+     "mAP": 0.5365,
+     "floor_random_Hit@1": 0.01,
+     "floor_genre_Hit@1": 0.1448,
+     "minutes": 0.55
+    },
+    "6": {
+     "queries": 116,
+     "Hit@1": 0.7069,
+     "Hit@5": 0.8017,
+     "mAP": 0.5356,
+     "floor_random_Hit@1": 0.0098,
+     "floor_genre_Hit@1": 0.1409,
+     "minutes": 0.53
+    }
+   },
+   "Hit@1": {
+    "mean": 0.7062,
+    "sd": 0.0947
+   },
+   "Hit@5": {
+    "mean": 0.8214,
+    "sd": 0.0502
+   },
+   "mAP": {
+    "mean": 0.5347,
+    "sd": 0.0903
+   }
+  },
+  "unconstrained": {
+   "folds": {
+    "0": {
+     "queries": 120,
+     "Hit@1": 0.7667,
+     "Hit@5": 0.8083,
+     "mAP": 0.5855,
+     "floor_random_Hit@1": 0.0101,
+     "floor_genre_Hit@1": 0.146,
+     "minutes": 1.35
+    },
+    "1": {
+     "queries": 116,
+     "Hit@1": 0.7845,
+     "Hit@5": 0.8966,
+     "mAP": 0.6279,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.1402,
+     "minutes": 1.31
+    },
+    "2": {
+     "queries": 118,
+     "Hit@1": 0.5593,
+     "Hit@5": 0.6864,
+     "mAP": 0.3673,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1433,
+     "minutes": 1.33
+    },
+    "3": {
+     "queries": 116,
+     "Hit@1": 0.6983,
+     "Hit@5": 0.7845,
+     "mAP": 0.4646,
+     "floor_random_Hit@1": 0.0097,
+     "floor_genre_Hit@1": 0.141,
+     "minutes": 1.3
+    },
+    "4": {
+     "queries": 118,
+     "Hit@1": 0.6864,
+     "Hit@5": 0.8051,
+     "mAP": 0.5104,
+     "floor_random_Hit@1": 0.0099,
+     "floor_genre_Hit@1": 0.1436,
+     "minutes": 1.33
+    },
+    "5": {
+     "queries": 119,
+     "Hit@1": 0.563,
+     "Hit@5": 0.8403,
+     "mAP": 0.531,
+     "floor_random_Hit@1": 0.01,
+     "floor_genre_Hit@1": 0.1448,
+     "minutes": 1.35
+    },
+    "6": {
+     "queries": 116,
+     "Hit@1": 0.6724,
+     "Hit@5": 0.8103,
+     "mAP": 0.5096,
+     "floor_random_Hit@1": 0.0098,
+     "floor_genre_Hit@1": 0.1409,
+     "minutes": 1.32
+    }
+   },
+   "Hit@1": {
+    "mean": 0.6758,
+    "sd": 0.0885
+   },
+   "Hit@5": {
+    "mean": 0.8045,
+    "sd": 0.0635
+   },
+   "mAP": {
+    "mean": 0.5138,
+    "sd": 0.084
+   }
+  }
+ },
+ "chosen_window": "5%"
+}

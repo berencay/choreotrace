@@ -1,0 +1,23 @@
+{
+ "queries": 120,
+ "Hit@1": 0.7667,
+ "Hit@5": 0.8083,
+ "mAP": 0.5855,
+ "floor_random_Hit@1": 0.0101,
+ "floor_genre_Hit@1": 0.146,
+ "setting": "unconstrained, 20 fps",
+ "minutes": 1.37,
+ "Hit@1_by_genre": {
+  "gBR": 0.917,
+  "gHO": 1.0,
+  "gJB": 0.667,
+  "gJS": 0.833,
+  "gKR": 0.083,
+  "gLH": 0.917,
+  "gLO": 0.667,
+  "gMH": 1.0,
+  "gPO": 1.0,
+  "gWA": 0.583
+ },
+ "label": "validation (used for selection)"
+}

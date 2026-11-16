@@ -1,0 +1,13 @@
+{
+ "workload_pairs": 442226,
+ "budget_hours": 3.0,
+ "settings": [
+  {
+   "setting": "unconstrained, 20 fps",
+   "ms_per_pair": 0.82,
+   "estimated_hours": 0.101
+  }
+ ],
+ "max_abs_diff_fast_vs_reference": 1.7763568394002505e-15,
+ "chosen": "unconstrained, 20 fps"
+}
