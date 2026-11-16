@@ -2,7 +2,7 @@
 
     X (batch, D) -> Linear -> ReLU -> Linear -> L2-normalise -> E (batch, 128)
 
-Every backward function is the formula derived in the maths lesson:
+Each backward function implements the analytic gradient:
   part 1  linear layers + ReLU (chain rule)
   part 2  L2 normalisation:   dv = (g - (g.e) e) / |v|
   part 3  InfoNCE:            dS = (P - Y) / N,  dE = (dS + dS^T) E / tau

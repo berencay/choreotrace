@@ -24,15 +24,19 @@ Commands
   python -m src.train run ...    a real run (used by the grid later)
 """
 import argparse
+import hashlib
 import json
+import os
 import platform
+import subprocess
+import tempfile
 import time
 from math import cos, pi
 from pathlib import Path
 
 import numpy as np
 
-from src.evaluate import evaluate, summary
+from src.evaluate import evaluate
 from src.mlp_numpy import Adam, backward, dead_relu_share, forward, infonce, init_params
 from src.pipeline import (fit_standardisation_6dp, load_split, qc_settings, resample,
                           rotate_features, standardise)
@@ -42,6 +46,112 @@ FOLDS = ROOT / "splits" / "cv_folds.json"
 RUNS = ROOT / "results" / "runs"
 WEIGHT_DECAY = 1e-4
 EVAL_EVERY = 100
+CONFIG_KEYS = ("model", "fold", "lr", "tau", "rotation_deg", "seed", "steps")
+VERSION_KEYS = ("code_sha256", "folds_sha256", "qc_stage_b_sha256", "data_train_sha256",
+                "data_val_sha256")
+QC_B = ROOT / "results" / "qc_stage_b.json"
+CACHE = ROOT / "data" / "cache"
+
+
+# ---------- provenance and safe saving ----------
+
+def sha256_file(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def code_sha256():
+    """Hash of every source file in src/: changes whenever any code that runs changes."""
+    h = hashlib.sha256()
+    for f in sorted((ROOT / "src").glob("*.py")):
+        h.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()
+
+
+def cache_sha256(part):
+    """Hash of the CONTENT of a feature cache (arrays and sequence names), not of the .npz
+    file bytes: rebuilding the cache from the same data gives the same hash, while any
+    change to a feature value or name gives a different one."""
+    path = CACHE / f"{part}.npz"
+    if not path.exists():
+        raise SystemExit(f"{path} is missing: run `python -m src.pipeline` first.")
+    c = np.load(path, allow_pickle=False)
+    h = hashlib.sha256()
+    for key in ("data", "offsets"):
+        a = np.ascontiguousarray(c[key])
+        h.update(key.encode() + str(a.dtype).encode() + str(a.shape).encode() + a.tobytes())
+    h.update("\n".join(c["meta"].tolist()).encode())
+    return h.hexdigest()
+
+
+def git_state():
+    """(commit SHA, True if src/ or splits/ differ from that commit); (None, None) without git."""
+    try:
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                             text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "src", "splits"], cwd=ROOT,
+                               capture_output=True, text=True, check=True).stdout.strip()
+        return sha, bool(dirty)
+    except (OSError, subprocess.CalledProcessError):
+        return None, None
+
+
+def provenance():
+    """What a run depends on besides its settings: code, fold file, QC settings (T, vertical
+    axis, rotation range) and the cached training/validation features. Reuse is checked
+    on all VERSION_KEYS; the commit SHA is recorded so every run can be traced in git."""
+    sha, dirty = git_state()
+    return {"git_commit": sha, "git_dirty": dirty, "code_sha256": code_sha256(),
+            "folds_sha256": sha256_file(FOLDS), "qc_stage_b_sha256": sha256_file(QC_B),
+            "data_train_sha256": cache_sha256("train"), "data_val_sha256": cache_sha256("val"),
+            "python": platform.python_version(), "numpy": np.__version__,
+            "machine": platform.machine()}
+
+
+def require_committed(prov):
+    """Grid runs must start from committed code, so the recorded commit SHA is exact."""
+    if prov["git_commit"] is None:
+        raise SystemExit("Not a git repository (or git missing): cannot record the code version.")
+    if prov["git_dirty"]:
+        raise SystemExit("Uncommitted changes in src/ or splits/. Commit them first, so every "
+                         "run records the exact code it used.")
+
+
+def atomic_write_json(path, obj):
+    """Write to a temporary file in the same folder, then rename: a crash or interruption
+    never leaves a half-written result, and the old file stays intact until the rename."""
+    path = Path(path)
+    text = json.dumps(obj, indent=1)                      # fails before any file is touched
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=path.name + ".", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(text)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
+
+
+def load_run(path, config, prov):
+    """Read a saved run and check it belongs to exactly this configuration, code and folds.
+    Any difference stops with an explanation instead of mixing runs."""
+    path = Path(path)
+    try:
+        res = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as e:
+        raise RuntimeError(f"{path}: unreadable or incomplete run file ({e}). Delete it to re-run.")
+    problems = [f"{k}: file has {res.get(k)!r}, expected {config[k]!r}"
+                for k in CONFIG_KEYS if res.get(k) != config[k]]
+    saved = res.get("provenance", {})
+    problems += [f"{k}: file has {saved.get(k)!r}, current is {prov[k]!r}"
+                 for k in VERSION_KEYS if saved.get(k) != prov[k]]
+    if problems:
+        raise RuntimeError(f"{path} does not match this run:\n  " + "\n  ".join(problems)
+                           + "\nMove results/runs/ aside (or delete the file) to re-run from scratch.")
+    return res
 
 
 # ---------- data of one fold ----------
@@ -146,12 +256,22 @@ MODELS = {"mlp": MLPModel}
 
 # ---------- evaluation ----------
 
+def full_metrics(per_query):
+    """Means of the per-query scores at full precision. Every comparison (checkpoint and
+    configuration selection) uses these; rounding happens only when printing."""
+    return {"queries": len(per_query["hit1"]),
+            "Hit@1": float(per_query["hit1"].mean()), "Hit@5": float(per_query["hit5"].mean()),
+            "mAP": float(per_query["ap"].mean()),
+            "floor_genre_Hit@1": float(per_query["floor_genre"].mean())}
+
+
 def retrieval(model, data, q_idx, g_idx):
     """Embed without augmentation; cosine similarity (embeddings are unit length)."""
     clean = data.clean_inputs()
     Eg, info = model.embed(clean[g_idx])
     Eq, _ = model.embed(clean[q_idx])
-    r = summary(evaluate(Eq @ Eg.T, [data.meta[i] for i in q_idx], [data.meta[i] for i in g_idx]))
+    r = full_metrics(evaluate(Eq @ Eg.T, [data.meta[i] for i in q_idx],
+                              [data.meta[i] for i in g_idx]))
     r.update(info)
     return r
 
@@ -205,6 +325,22 @@ def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=
             "minutes_train": round(t_train / 60, 3), "minutes_eval": round(t_eval / 60, 3),
             "device": MODELS[model_name].device, "numpy": np.__version__,
             "machine": platform.machine()}, best_state
+
+
+def run_path(model, fold, lr, tau, rotation_deg, seed, steps):
+    return RUNS / model / (f"f{fold}_lr{lr:g}_tau{tau:g}_rot{rotation_deg:g}_s{seed}_n{steps}.json")
+
+
+def run_and_save(data, fold, model, lr, tau, rotation_deg, seed, steps, prov=None, log=print):
+    """One real run on fold `fold`; the result and its provenance are written atomically
+    to results/runs/."""
+    prov = provenance() if prov is None else prov
+    res, _ = run(data, model, lr, tau, rotation_deg, seed, steps, log=log)
+    res["fold"] = fold
+    res["provenance"] = prov
+    out = run_path(model, fold, lr, tau, rotation_deg, seed, steps)
+    atomic_write_json(out, res)
+    return res, out
 
 
 # ---------- sanity checks (training data only) ----------
@@ -275,18 +411,15 @@ def main():
     if args.cmd in ("memorise", "trial"):
         out = ROOT / "results" / f"sanity_{args.model}_{args.cmd}.json"
         res = memorise(args.model) if args.cmd == "memorise" else trial(args.model)
-        out.write_text(json.dumps(res, indent=1))
+        res["provenance"] = provenance()
+        atomic_write_json(out, res)
         print(f"Saved {out.relative_to(ROOT)}")
         return
     data = load_fold(args.fold)
     print(f"{args.model} fold {args.fold}: lr {args.lr}, tau {args.tau}, rotation ±{args.rotation}°, "
           f"seed {args.seed}, {args.steps} steps")
-    res, _ = run(data, args.model, args.lr, args.tau, args.rotation, args.seed, args.steps)
-    res["fold"] = args.fold
-    out = RUNS / args.model / (f"f{args.fold}_lr{args.lr:g}_tau{args.tau:g}_rot{args.rotation:g}"
-                               f"_s{args.seed}_n{args.steps}.json")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(res, indent=1))
+    res, out = run_and_save(data, args.fold, args.model, args.lr, args.tau, args.rotation,
+                            args.seed, args.steps)
     print(f"Best: step {res['best_step']}, mAP {res['best_mAP']}  ->  saved {out.relative_to(ROOT)}")
 
 

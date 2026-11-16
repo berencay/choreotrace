@@ -57,5 +57,5 @@ training choreographies only. Exit code 0: all criteria pass; 1: a criterion fai
     gJS_ch01 positions des bras, gKR_ch01 stomp: same move for all 3 dancers; each
     different-code video showed a different move.
   - Found: 8 move names occur in more than one genre; handled in PROTOCOL.md.
-- **15 Nov 2026, PROTOCOL.md frozen as v1** (commit `6e0cb79`, git tag `protocol-v1`) before any motion file was opened. Experiment log: `EXPERIMENTS.md`.
+- **15 Nov 2026, PROTOCOL.md frozen as v1** (git tag `protocol-v1`) before any motion file was opened. Experiment log: `EXPERIMENTS.md`.
 - **16 Nov 2026, protocol v2** (git tag `protocol-v2`): Amendment A1 adopted before any learned model was trained (see PROTOCOL.md, deviation log).
