@@ -1,0 +1,111 @@
+{
+ "result": {
+  "model": "cnn",
+  "lr": 0.001,
+  "tau": 0.1,
+  "rotation_deg": 30.0,
+  "seed": 0,
+  "steps": 500,
+  "schedule_steps": 500,
+  "best_step": 500,
+  "best_mAP": 0.9940560377948771,
+  "best": {
+   "step": 500,
+   "lr": 1e-08,
+   "train_loss": 0.0689,
+   "train_batch_acc": 0.9919,
+   "Hit@1": 1.0,
+   "Hit@5": 1.0,
+   "mAP": 0.9940560377948771,
+   "dead_relu": 0.0,
+   "floor_genre_Hit@1": 0.16773792721187863
+  },
+  "curve": [
+   {
+    "step": 100,
+    "lr": 0.00090635,
+    "train_loss": 1.0705,
+    "train_batch_acc": 0.7059,
+    "Hit@1": 0.925,
+    "Hit@5": 0.9916666666666667,
+    "mAP": 0.8485560107720072,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.16773792721187863
+   },
+   {
+    "step": 200,
+    "lr": 0.00065749,
+    "train_loss": 0.3604,
+    "train_batch_acc": 0.9097,
+    "Hit@1": 0.9583333333333334,
+    "Hit@5": 0.9833333333333333,
+    "mAP": 0.9266702559002781,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.16773792721187863
+   },
+   {
+    "step": 300,
+    "lr": 0.00034848,
+    "train_loss": 0.1642,
+    "train_batch_acc": 0.9672,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 0.9811774064666658,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.16773792721187863
+   },
+   {
+    "step": 400,
+    "lr": 9.735e-05,
+    "train_loss": 0.0915,
+    "train_batch_acc": 0.9888,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 0.9925923588646803,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.16773792721187863
+   },
+   {
+    "step": 500,
+    "lr": 1e-08,
+    "train_loss": 0.0689,
+    "train_batch_acc": 0.9919,
+    "Hit@1": 1.0,
+    "Hit@5": 1.0,
+    "mAP": 0.9940560377948771,
+    "dead_relu": 0.0,
+    "floor_genre_Hit@1": 0.16773792721187863
+   }
+  ],
+  "minutes_train": 0.239,
+  "minutes_eval": 0.035,
+  "device": "cpu (PyTorch 2.15.0, 4 threads)",
+  "numpy": "2.5.4",
+  "machine": "arm64"
+ },
+ "checks": {
+  "every loss finite": true,
+  "loss falls (last 100 vs first 100 steps)": true,
+  "training retrieval mAP does not fall (step 500 >= step 100 - 0.01)": true,
+  "training retrieval Hit@1 above twice its genre-only floor": true,
+  "dead ReLU share below 50%": true
+ },
+ "pass": true,
+ "minutes": 0.28,
+ "estimated_minutes_per_run": 2.19,
+ "model": "cnn",
+ "check": "trial",
+ "provenance": {
+  "git_commit": "f1931aacc7dcf1145fab1e5a098f74569a22f36f",
+  "git_dirty": false,
+  "code_sha256": "bbd351ac4ec2c48207c2dd964dbecaf645494c74121b817000b7abd5505446ac",
+  "folds_sha256": "b68f45722e30e54bda95e5f19c4ee33ae1281796f87bf77b485243d046f5b664",
+  "qc_stage_b_sha256": "e92fe6e06b91cfbe11e18df00fab524550b297e41d5f0df0424575ad894d648e",
+  "data_train_sha256": "32c233230c288773ec75b51575914643547e9150c3fdf1a75f85e01337925526",
+  "data_val_sha256": "0533c203e5e76cb894c090f304f0e10c15ac9130bee3c9f96cd04329a35d129c",
+  "python": "3.13.5",
+  "numpy": "2.5.4",
+  "torch": "2.15.0",
+  "machine": "arm64"
+ }
+}
