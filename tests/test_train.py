@@ -92,6 +92,20 @@ def test_same_seed_same_run_other_seed_differs():
     assert a["best_step"] in (10, 20) and len(a["curve"]) == 2
 
 
+def test_final_training_keeps_the_selection_schedule():
+    """D16: final runs use the cosine schedule of the selection runs and stop early."""
+    from src.train import cosine_lr
+    res, _ = run(DATA, "mlp", 3e-4, 0.05, 0.0, 0, 20, eval_every=10, log=lambda *_: None,
+                 schedule_steps=4000)
+    assert res["schedule_steps"] == 4000 and res["steps"] == 20
+    assert res["curve"][-1]["lr"] == round(cosine_lr(3e-4, 19, 4000), 8)   # about 3e-4, not ~0
+    try:
+        run(DATA, "mlp", 3e-4, 0.05, 0.0, 0, 20, schedule_steps=10, log=lambda *_: None)
+        raise AssertionError("expected a failure")
+    except ValueError:
+        pass
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

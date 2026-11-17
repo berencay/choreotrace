@@ -19,6 +19,8 @@
 Reproducibility
 - Both commands refuse to start if src/ or splits/ have uncommitted changes, so the
   commit SHA stored with every run identifies its exact code.
+- Both commands refuse to start unless the model's two sanity checks (memorise, trial)
+  passed on exactly the current code and data.
 - Every run is saved atomically with its provenance: commit SHA, hash of the source code,
   checksums of the fold file and of qc_stage_b.json, and content hashes of the cached
   training and validation features. A saved run is reused only if its settings and all of
@@ -129,6 +131,7 @@ def get(model, lr, tau, rot, seed, steps, prov, key="best_mAP"):
 def select(model, steps=STEPS):
     prov = T.provenance()
     T.require_committed(prov)
+    T.require_sanity(model, prov)
     print(f"Code {prov['code_sha256'][:12]} (commit {prov['git_commit'][:12]}), "
           f"folds {prov['folds_sha256'][:12]}")
     configs = [(lr, tau) for lr in LRS for tau in TAUS]
@@ -187,6 +190,7 @@ def select(model, steps=STEPS):
 def e1(model):
     prov = T.provenance()
     T.require_committed(prov)
+    T.require_sanity(model, prov)
     sel = json.loads((OUT / f"selection_{model}.json").read_text())
     lr, tau = sel["winner"]["lr"], sel["winner"]["tau"]
     steps = 2 * sel["steps"] if sel["budget_check"]["extended_to_8000"] else sel["steps"]
@@ -212,7 +216,7 @@ def e1(model):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("stage", choices=("select", "e1"))
-    ap.add_argument("--model", default="mlp")
+    ap.add_argument("--model", default="mlp", choices=T.MODEL_NAMES)
     args = ap.parse_args()
     select(args.model) if args.stage == "select" else e1(args.model)
 

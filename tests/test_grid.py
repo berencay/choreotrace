@@ -178,17 +178,24 @@ def fake_run(fold, model, lr, tau, rot, seed, steps, log=print):
     return res, None
 
 
+def write_sanity(folder, model, check, passed=True, prov=None):
+    (folder / f"sanity_{model}_{check}.json").write_text(json.dumps(
+        {"model": model, "check": check, "pass": passed, "provenance": prov or PROV}))
+
+
 def with_fakes(fn):
     """Point the grid at a temporary results folder and fake training, then restore."""
     def wrapped():
         tmp = Path(tempfile.mkdtemp())
-        saved = (T.RUNS, G.OUT, T.run, T.load_fold, T.provenance)
-        T.RUNS, G.OUT = tmp / "runs", tmp
+        saved = (T.RUNS, G.OUT, T.SANITY_DIR, T.run, T.load_fold, T.provenance)
+        T.RUNS, G.OUT, T.SANITY_DIR = tmp / "runs", tmp, tmp
         T.run, T.load_fold, T.provenance = fake_run, (lambda fold: fold), (lambda: dict(PROV))
+        for check in T.SANITY_CHECKS:
+            write_sanity(tmp, "mlp", check)
         try:
             fn(tmp)
         finally:
-            T.RUNS, G.OUT, T.run, T.load_fold, T.provenance = saved
+            T.RUNS, G.OUT, T.SANITY_DIR, T.run, T.load_fold, T.provenance = saved
             shutil.rmtree(tmp)
     wrapped.__name__ = fn.__name__
     return wrapped
@@ -283,6 +290,41 @@ def test_ranking_uses_full_precision(tmp):
     assert sel["top2"] == ["lr=0.003,tau=0.2", "lr=0.0003,tau=0.2"]
     assert sel["winner"] == {"lr": 3e-3, "tau": 0.2}
     assert sel["grid"]["lr=0.003,tau=0.2"]["mAP_mean"] == 0.600040
+
+
+@with_fakes
+def test_selection_needs_passed_and_current_sanity_checks(tmp):
+    trial = tmp / "sanity_mlp_trial.json"
+    trial.unlink()
+    expect_failure("missing", SystemExit)
+    write_sanity(tmp, "mlp", "trial", passed=False)
+    expect_failure("did not pass", SystemExit)
+    write_sanity(tmp, "mlp", "trial", prov={**PROV, "code_sha256": "b" * 64})
+    expect_failure("code_sha256", SystemExit)
+    write_sanity(tmp, "mlp", "trial", prov={**PROV, "data_val_sha256": "0" * 64})
+    expect_failure("data_val_sha256", SystemExit)
+    write_sanity(tmp, "cnn", "trial")
+    trial.write_text((tmp / "sanity_cnn_trial.json").read_text())        # file of another model
+    expect_failure("does not record model", SystemExit)
+    write_sanity(tmp, "mlp", "trial")
+    quiet(G.select, "mlp")                                                 # all good: runs
+
+
+def test_a_failed_sanity_check_ends_with_an_error_and_is_saved():
+    tmp = Path(tempfile.mkdtemp())
+    saved = (T.SANITY_DIR, T.memorise, T.provenance)
+    T.SANITY_DIR, T.provenance = tmp, (lambda: dict(PROV))
+    T.memorise = lambda model: {"final_loss": 0.9, "final_batch_acc": 0.5, "pass": False}
+    try:
+        quiet(T.run_sanity, "cnn", "memorise")
+        raise AssertionError("expected a non-zero exit")
+    except SystemExit as e:
+        assert e.code not in (0, None) and "FAILED" in str(e.code)
+    finally:
+        T.SANITY_DIR, T.memorise, T.provenance = saved
+    res = json.loads((tmp / "sanity_cnn_memorise.json").read_text())
+    assert res["pass"] is False and res["model"] == "cnn" and res["provenance"] == PROV
+    shutil.rmtree(tmp)
 
 
 if __name__ == "__main__":

@@ -50,6 +50,8 @@ CONFIG_KEYS = ("model", "fold", "lr", "tau", "rotation_deg", "seed", "steps")
 VERSION_KEYS = ("code_sha256", "folds_sha256", "qc_stage_b_sha256", "data_train_sha256",
                 "data_val_sha256")
 QC_B = ROOT / "results" / "qc_stage_b.json"
+SANITY_DIR = ROOT / "results"
+SANITY_CHECKS = ("memorise", "trial")
 CACHE = ROOT / "data" / "cache"
 
 
@@ -95,6 +97,14 @@ def git_state():
         return None, None
 
 
+def torch_version():
+    try:
+        import torch
+        return torch.__version__
+    except ImportError:
+        return None
+
+
 def provenance():
     """What a run depends on besides its settings: code, fold file, QC settings (T, vertical
     axis, rotation range) and the cached training/validation features. Reuse is checked
@@ -104,7 +114,7 @@ def provenance():
             "folds_sha256": sha256_file(FOLDS), "qc_stage_b_sha256": sha256_file(QC_B),
             "data_train_sha256": cache_sha256("train"), "data_val_sha256": cache_sha256("val"),
             "python": platform.python_version(), "numpy": np.__version__,
-            "machine": platform.machine()}
+            "torch": torch_version(), "machine": platform.machine()}
 
 
 def require_committed(prov):
@@ -135,6 +145,11 @@ def atomic_write_json(path, obj):
         raise
 
 
+def version_keys(model):
+    """The PyTorch version matters only for the PyTorch model."""
+    return VERSION_KEYS + (("torch",) if model == "cnn" else ())
+
+
 def load_run(path, config, prov):
     """Read a saved run and check it belongs to exactly this configuration, code and folds.
     Any difference stops with an explanation instead of mixing runs."""
@@ -147,7 +162,7 @@ def load_run(path, config, prov):
                 for k in CONFIG_KEYS if res.get(k) != config[k]]
     saved = res.get("provenance", {})
     problems += [f"{k}: file has {saved.get(k)!r}, current is {prov[k]!r}"
-                 for k in VERSION_KEYS if saved.get(k) != prov[k]]
+                 for k in version_keys(config["model"]) if saved.get(k) != prov.get(k)]
     if problems:
         raise RuntimeError(f"{path} does not match this run:\n  " + "\n  ".join(problems)
                            + "\nMove results/runs/ aside (or delete the file) to re-run from scratch.")
@@ -229,13 +244,13 @@ def is_better(value, best):
 # ---------- models ----------
 
 class MLPModel:
-    """M1 behind the interface the loop needs (M2 will offer the same four methods)."""
+    """M1 behind the interface the loop needs: train_step, embed, get_state, device_info."""
     name = "mlp"
-    device = "cpu (NumPy)"
 
-    def __init__(self, d_in, rng, lr):
+    def __init__(self, d_in, rng, lr, weight_decay=WEIGHT_DECAY):
         self.params = init_params(d_in, rng=rng)
-        self.opt = Adam(self.params, lr, weight_decay=WEIGHT_DECAY)
+        self.opt = Adam(self.params, lr, weight_decay=weight_decay)
+        self.device_info = "cpu (NumPy)"
 
     def train_step(self, X, tau, lr):
         E, cache = forward(self.params, X)
@@ -251,7 +266,17 @@ class MLPModel:
         return {k: v.copy() for k, v in self.params.items()}
 
 
-MODELS = {"mlp": MLPModel}
+MODEL_NAMES = ("mlp", "cnn")
+
+
+def model_class(name):
+    """PyTorch is imported only when the CNN is used."""
+    if name == "mlp":
+        return MLPModel
+    if name == "cnn":
+        from src.cnn import CNNModel
+        return CNNModel
+    raise ValueError(f"unknown model {name!r}")
 
 
 # ---------- evaluation ----------
@@ -279,15 +304,20 @@ def retrieval(model, data, q_idx, g_idx):
 # ---------- one run ----------
 
 def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=None,
-        eval_every=EVAL_EVERY, log=print):
+        eval_every=EVAL_EVERY, log=print, schedule_steps=None):
     """Train one model; evaluate every eval_every steps on (q_idx, g_idx), default
-    validation queries vs all development sequences; keep the best checkpoint."""
+    validation queries vs all development sequences; keep the best checkpoint.
+    schedule_steps: length of the cosine schedule (default: steps). Final training (D16)
+    keeps the selection-run schedule and stops after the selected number of steps."""
+    horizon = steps if schedule_steps is None else schedule_steps
+    if horizon < steps:
+        raise ValueError("schedule_steps must be at least steps")
     q_idx = data.val_idx if q_idx is None else q_idx
     g_idx = data.all_idx if g_idx is None else g_idx
     init_ss, sample_ss, aug_ss = np.random.SeedSequence(seed).spawn(3)
     sample_rng, aug_rng = np.random.default_rng(sample_ss), np.random.default_rng(aug_ss)
     d_in = data.R[0].size
-    model = MODELS[model_name](d_in, np.random.default_rng(init_ss), lr)
+    model = model_class(model_name)(d_in, np.random.default_rng(init_ss), lr, WEIGHT_DECAY)
     a = np.deg2rad(rotation_deg)
 
     curve, losses, accs = [], [], []
@@ -297,7 +327,7 @@ def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=
         t0 = time.perf_counter()
         idx = sample_batch(data.tree, sample_rng)
         angles = aug_rng.uniform(-a, a, size=len(idx)) if a > 0 else None
-        loss, acc = model.train_step(data.inputs(idx, angles), tau, cosine_lr(lr, step, steps))
+        loss, acc = model.train_step(data.inputs(idx, angles), tau, cosine_lr(lr, step, horizon))
         if not np.isfinite(loss):
             raise FloatingPointError(f"loss is {loss} at step {step + 1}")
         losses.append(loss)
@@ -307,7 +337,7 @@ def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=
             t0 = time.perf_counter()
             r = retrieval(model, data, q_idx, g_idx)
             t_eval += time.perf_counter() - t0
-            point = {"step": step + 1, "lr": round(cosine_lr(lr, step, steps), 8),
+            point = {"step": step + 1, "lr": round(cosine_lr(lr, step, horizon), 8),
                      "train_loss": round(float(np.mean(losses[-eval_every:])), 4),
                      "train_batch_acc": round(float(np.mean(accs[-eval_every:])), 4),
                      **{k: r[k] for k in ("Hit@1", "Hit@5", "mAP")},
@@ -320,10 +350,11 @@ def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=
                 f"{point['train_batch_acc']:.3f}  mAP {r['mAP']:.4f}  Hit@1 {r['Hit@1']:.4f}  "
                 f"dead ReLU {point['dead_relu']:.3f}")
     return {"model": model_name, "lr": lr, "tau": tau, "rotation_deg": rotation_deg,
-            "seed": seed, "steps": steps, "best_step": best_step, "best_mAP": best,
+            "seed": seed, "steps": steps, "schedule_steps": horizon,
+            "best_step": best_step, "best_mAP": best,
             "best": next((p for p in curve if p["step"] == best_step), None), "curve": curve,
             "minutes_train": round(t_train / 60, 3), "minutes_eval": round(t_eval / 60, 3),
-            "device": MODELS[model_name].device, "numpy": np.__version__,
+            "device": model.device_info, "numpy": np.__version__,
             "machine": platform.machine()}, best_state
 
 
@@ -350,7 +381,7 @@ def memorise(model_name="mlp", steps=300, lr=1e-3, tau=0.1):
     data = load_fold(0)
     idx = sample_batch(data.tree, np.random.default_rng(0))
     X = data.inputs(idx)
-    model = MODELS[model_name](X.shape[1], np.random.default_rng(0), lr)
+    model = model_class(model_name)(X.shape[1], np.random.default_rng(0), lr, WEIGHT_DECAY)
     for step in range(1, steps + 1):
         loss, acc = model.train_step(X, tau, lr)
         if step in (1, 50, 100, 200, steps):
@@ -390,6 +421,47 @@ def trial(model_name="mlp", steps=500, lr=1e-3, tau=0.1, rotation_deg=30.0):
             "minutes": round(minutes, 2), "estimated_minutes_per_run": round(per_run, 2)}
 
 
+def sanity_path(model, check):
+    return SANITY_DIR / f"sanity_{model}_{check}.json"
+
+
+def run_sanity(model, check):
+    """Run one sanity check and save it with its provenance, also when it fails. A failed
+    check ends the command with a non-zero exit code, so nothing downstream continues."""
+    prov = provenance()
+    res = memorise(model) if check == "memorise" else trial(model)
+    res.update({"model": model, "check": check, "provenance": prov})
+    out = sanity_path(model, check)
+    atomic_write_json(out, res)
+    print(f"Saved {out}")
+    if res["pass"] is not True:
+        raise SystemExit(f"{check} FAILED for {model}: find the cause before any selection run.")
+    return res
+
+
+def require_sanity(model, prov):
+    """Model selection starts only if both sanity checks of this model passed on exactly
+    the current code, folds, QC settings and feature caches (and PyTorch for the CNN)."""
+    for check in SANITY_CHECKS:
+        path = sanity_path(model, check)
+        rerun = f"run `python -m src.train {check} --model {model}`"
+        if not path.exists():
+            raise SystemExit(f"{path.name} is missing: {rerun} first.")
+        try:
+            res = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            raise SystemExit(f"{path.name} is unreadable: {rerun} again.")
+        if res.get("model") != model:
+            raise SystemExit(f"{path.name} does not record model {model!r}: {rerun} again.")
+        if res.get("pass") is not True:
+            raise SystemExit(f"{path.name}: the {check} check did not pass, so selection is blocked.")
+        saved = res.get("provenance") or {}
+        differ = [k for k in version_keys(model) if saved.get(k) != prov.get(k)]
+        if differ:
+            raise SystemExit(f"{path.name} was produced with different {', '.join(differ)}: "
+                             f"{rerun} again on the current code and data.")
+
+
 # ---------- command line ----------
 
 def main():
@@ -397,9 +469,9 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("memorise", "trial"):
         s = sub.add_parser(name)
-        s.add_argument("--model", default="mlp", choices=sorted(MODELS))
+        s.add_argument("--model", default="mlp", choices=MODEL_NAMES)
     r = sub.add_parser("run")
-    r.add_argument("--model", default="mlp", choices=sorted(MODELS))
+    r.add_argument("--model", default="mlp", choices=MODEL_NAMES)
     r.add_argument("--fold", type=int, required=True)
     r.add_argument("--lr", type=float, required=True)
     r.add_argument("--tau", type=float, required=True)
@@ -408,12 +480,8 @@ def main():
     r.add_argument("--steps", type=int, default=4000)
     args = ap.parse_args()
 
-    if args.cmd in ("memorise", "trial"):
-        out = ROOT / "results" / f"sanity_{args.model}_{args.cmd}.json"
-        res = memorise(args.model) if args.cmd == "memorise" else trial(args.model)
-        res["provenance"] = provenance()
-        atomic_write_json(out, res)
-        print(f"Saved {out.relative_to(ROOT)}")
+    if args.cmd in SANITY_CHECKS:
+        run_sanity(args.model, args.cmd)
         return
     data = load_fold(args.fold)
     print(f"{args.model} fold {args.fold}: lr {args.lr}, tau {args.tau}, rotation ±{args.rotation}°, "

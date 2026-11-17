@@ -1,6 +1,6 @@
 # DanceMatch: performer-invariant choreography retrieval (AIST++)
 
-**Status: protocol v2** (v1 + Amendment A1: 7-fold group cross-validation, DTW window selection). QC done; DTW validation baseline run. No learned model trained yet; test files touched only by QC counts and locked in code. Decisions and runs: `EXPERIMENTS.md`.
+**Status: protocol v2** (v1 + Amendment A1: 7-fold group cross-validation, DTW window selection). DTW window and M1 (NumPy MLP) settings selected on the development folds; M2 (temporal CNN) in progress. No final model trained; test files touched only by QC counts and locked in code. Decisions and runs: `EXPERIMENTS.md`.
 
 ## Step 1: feasibility check (names only)
 
