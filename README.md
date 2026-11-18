@@ -1,6 +1,6 @@
 # DanceMatch: performer-invariant choreography retrieval (AIST++)
 
-**Status: protocol v2** (v1 + Amendment A1: 7-fold group cross-validation, DTW window selection). DTW window and M1 (NumPy MLP) settings selected on the development folds; M2 (temporal CNN) in progress. No final model trained; test files touched only by QC counts and locked in code. Decisions and runs: `EXPERIMENTS.md`.
+**Status: test evaluated once (T1, 18 Nov 2026)** under protocol v2 (v1 + Amendment A1), configuration frozen at tag `test-freeze`. Primary result (Hit@1, 343 test queries, 30 unseen choreographies): DTW 0.682, NumPy MLP 0.645, temporal CNN 0.697; all three far above the genre-only shortcut floor (0.098), and no evidence of a difference between them (Holm-adjusted p ≥ 0.75). Full results, including secondary metrics and sensitivity analyses: `EXPERIMENTS.md` (T1 result) and `results/test_results.json`. Decisions and runs: `EXPERIMENTS.md`.
 
 ## Step 1: feasibility check (names only)
 
