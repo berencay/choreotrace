@@ -1,0 +1,15 @@
+Gallery check passed (floors equal the registered values). Computing scores ...
+Scores computed. Statistics ...
+Saved results/test_results.json
+
+Primary gallery (test + development): 343 queries, 30 clusters; floors random 0.0068, genre-only 0.0982
+  M1: Hit@1 0.645 [0.518, 0.762]   Hit@5 0.746 [0.634, 0.844]   mAP 0.537 [0.418, 0.654]
+  M2: Hit@1 0.697 [0.609, 0.782]   Hit@5 0.852 [0.797, 0.903]   mAP 0.599 [0.512, 0.684]
+  B1: Hit@1 0.682 [0.544, 0.804]   Hit@5 0.726 [0.598, 0.838]   mAP 0.525 [0.393, 0.651]
+Holm family (Hit@1, α = 0.05):
+       M1 - B1: Δ̂ -0.037 [-0.102, +0.025]  p 0.2524  p_Holm 0.7571  no evidence of a difference
+       M2 - B1: Δ̂ +0.015 [-0.087, +0.116]  p 0.7788  p_Holm 0.7788  no evidence of a difference
+       M2 - M1: Δ̂ +0.052 [-0.037, +0.140]  p 0.2594  p_Holm 0.7571  no evidence of a difference
+    M1 - floor: Δ̂ +0.547 [+0.420, +0.664]  p 0.0001  p_Holm 0.0006  A > B
+    M2 - floor: Δ̂ +0.599 [+0.511, +0.684]  p 0.0001  p_Holm 0.0006  A > B
+    B1 - floor: Δ̂ +0.584 [+0.446, +0.706]  p 0.0001  p_Holm 0.0006  A > B
