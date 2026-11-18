@@ -1,0 +1,95 @@
+{
+ "frozen_on": "2026-11-18",
+ "rule": "Test is evaluated once with exactly these settings. Nothing may change after this file exists.",
+ "protocol": "v1 + Amendment A1 (tag protocol-v2) and the deviation log",
+ "git_commit": "50f7a4ac5a79d63fcf20a1f366fff6fe0b6759de",
+ "code_sha256": "4233af541e8c165393b9d7b4f9f310fbe1aa43c075be7c01fde50b81ba1e22e2",
+ "final_training_commit": "a854074cd48d3cf9b984d2e13d959d98495e4186",
+ "training_code_sha256": "96ad35d70354b9126f977064a7ef0fb718296b7c39faca23c58d72bbb55c55b2",
+ "evaluation_code_sha256": "d6726f6e96001e937ab60cb701157ff0731c3d2a39e0e9c7896fa9b9191cfd27",
+ "data": {
+  "folds_sha256": "b68f45722e30e54bda95e5f19c4ee33ae1281796f87bf77b485243d046f5b664",
+  "qc_stage_b_sha256": "e92fe6e06b91cfbe11e18df00fab524550b297e41d5f0df0424575ad894d648e",
+  "data_train_sha256": "32c233230c288773ec75b51575914643547e9150c3fdf1a75f85e01337925526",
+  "data_val_sha256": "0533c203e5e76cb894c090f304f0e10c15ac9130bee3c9f96cd04329a35d129c"
+ },
+ "B1_dtw": {
+  "window": "5%",
+  "fps": 20,
+  "standardisation": "all 70 development choreographies"
+ },
+ "M1_mlp": {
+  "lr": 0.0003,
+  "tau": 0.05,
+  "rotation_deg": 0.0,
+  "steps": 200,
+  "schedule_steps": 4000,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "files": {
+   "0": {
+    "path": "models/mlp/seed0.npz",
+    "sha256": "909ee763c3728de88ec7fbb13c51cbd30548f8d44a8bcf1b53edcc1515b9647c"
+   },
+   "1": {
+    "path": "models/mlp/seed1.npz",
+    "sha256": "87826dcd3f92f51ee58a8ecfa54dd2df545e3ad79d4229a8f6d61ec5608e2bec"
+   },
+   "2": {
+    "path": "models/mlp/seed2.npz",
+    "sha256": "51d821aa6f7ac7ee61d378c3f2b590e2eb53ba615c87b83a37b10541e6a8f54a"
+   },
+   "3": {
+    "path": "models/mlp/seed3.npz",
+    "sha256": "bc0cdf3f48f99f7021fbf4e156ed35dbd9ba3199f8e8bb3cdc8fdfc538eb9255"
+   },
+   "4": {
+    "path": "models/mlp/seed4.npz",
+    "sha256": "ac6fe6a3de8906bfef7b7f5e27e5d207341b60c146981ea22bd052e3f85c1e38"
+   }
+  }
+ },
+ "M2_cnn": {
+  "lr": 0.0003,
+  "tau": 0.05,
+  "rotation_deg": 30.0,
+  "steps": 1300,
+  "schedule_steps": 4000,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "files": {
+   "0": {
+    "path": "models/cnn/seed0.pt",
+    "sha256": "b76af448ae7beb5e316753042950bb71f42c01af34fc02bf7ca652961c92c6c2"
+   },
+   "1": {
+    "path": "models/cnn/seed1.pt",
+    "sha256": "890d48ab8c718c3e01e6bb312f112f9ed2bea66b4137d38d07770a8db72b98ac"
+   },
+   "2": {
+    "path": "models/cnn/seed2.pt",
+    "sha256": "6a6f0900ad8acdf553ef883d1904eef3b47e1e35e6ae29a19740466ae10aaf26"
+   },
+   "3": {
+    "path": "models/cnn/seed3.pt",
+    "sha256": "408c31678239c95bd78e0bd5136ec99586127cab966d311c17a6bd08da86683c"
+   },
+   "4": {
+    "path": "models/cnn/seed4.pt",
+    "sha256": "c913d9ceba7c9176a04e8896c0076ac366ea4f3c51083aaae1dcdf2850935e46"
+   }
+  }
+ },
+ "standardisation_sha256": "6efb611ba0abb5acc8794e0dd70fb4596cdd1e68848eb0f23a6d0814631338a1",
+ "manifest_sha256": "fa0db7c6b966901022ec7041ba050d851b7f34e4a5c717d4343f48d20066d937"
+}
