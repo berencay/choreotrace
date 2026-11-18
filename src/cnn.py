@@ -105,3 +105,6 @@ class CNNModel:
 
     def get_state(self):
         return {k: v.detach().cpu().clone() for k, v in self.net.state_dict().items()}
+
+    def set_state(self, state):
+        self.net.load_state_dict(state)

@@ -62,6 +62,49 @@ def test_rounded_stats_survive_the_json_file():
     assert np.array_equal(np.array(back["mean"]), mean) and np.array_equal(np.array(back["std"]), std)
 
 
+def test_test_data_needs_a_committed_final_config():
+    """D20: the file must exist AND be in the last commit unchanged."""
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    import src.pipeline as P
+    if shutil.which("git") is None:
+        print("  (git not found: skipped)")
+        return
+    tmp = Path(tempfile.mkdtemp())
+    saved = (P.FINAL_CONFIG, P.CACHE)
+    P.FINAL_CONFIG, P.CACHE = tmp / "config" / "final_config.json", tmp / "cache"
+    git = lambda *a: subprocess.run(["git", *a], cwd=tmp, check=True, capture_output=True)
+
+    def locked():
+        try:
+            P.load_split("test")
+        except PermissionError:
+            return True
+        return False
+
+    try:
+        P.CACHE.mkdir()
+        np.savez(P.CACHE / "test.npz", data=np.zeros((5, 54), np.float32),
+                 offsets=np.array([0, 2, 5]), meta=np.array(["a|g|d|c", "b|g|d|c"]))
+        assert locked()                                         # no file, not a repository
+        P.FINAL_CONFIG.parent.mkdir()
+        P.FINAL_CONFIG.write_text('{"frozen": true}')
+        assert locked()                                         # file exists, not a repository
+        git("init", "-q")
+        assert locked()                                         # untracked
+        git("add", "config/final_config.json")
+        assert locked()                                         # staged but not committed
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "freeze")
+        assert not locked() and len(P.load_split("test")) == 2  # committed: unlocked
+        P.FINAL_CONFIG.write_text('{"frozen": false}')
+        assert locked()                                         # changed after the commit
+    finally:
+        P.FINAL_CONFIG, P.CACHE = saved
+        shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in dict(globals()).items() if k.startswith("test_")]
     for t in tests:

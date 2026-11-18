@@ -53,6 +53,11 @@ QC_B = ROOT / "results" / "qc_stage_b.json"
 SANITY_DIR = ROOT / "results"
 SANITY_CHECKS = ("memorise", "trial")
 CACHE = ROOT / "data" / "cache"
+# Files that train the final models and compute their embeddings (D20): every src module that
+# `src.final` and `src.cnn` import (tests/test_final.py checks this against the real imports).
+# Every other file in src/ (DTW, test evaluation, selection scripts) counts as evaluation code.
+TRAINING_CODE = ("__init__.py", "check_aistpp.py", "cnn.py", "evaluate.py", "final.py",
+                 "mlp_numpy.py", "pipeline.py", "qc.py", "representation.py", "train.py")
 
 
 # ---------- provenance and safe saving ----------
@@ -61,12 +66,27 @@ def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def files_sha256(names):
+    h = hashlib.sha256()
+    for name in sorted(names):
+        h.update(name.encode() + b"\0" + (ROOT / "src" / name).read_bytes() + b"\0")
+    return h.hexdigest()
+
+
 def code_sha256():
     """Hash of every source file in src/: changes whenever any code that runs changes."""
-    h = hashlib.sha256()
-    for f in sorted((ROOT / "src").glob("*.py")):
-        h.update(f.name.encode() + b"\0" + f.read_bytes() + b"\0")
-    return h.hexdigest()
+    return files_sha256(f.name for f in (ROOT / "src").glob("*.py"))
+
+
+def code_parts_sha256():
+    """(training code, evaluation code) hashes (D20). Kept apart so that the test-evaluation
+    code can be added after final training while the code that trained the final models,
+    and computes their embeddings, can be shown to be unchanged."""
+    names = {f.name for f in (ROOT / "src").glob("*.py")}
+    missing = set(TRAINING_CODE) - names
+    if missing:
+        raise SystemExit(f"Training code missing from src/: {sorted(missing)}")
+    return files_sha256(names & set(TRAINING_CODE)), files_sha256(names - set(TRAINING_CODE))
 
 
 def cache_sha256(part):
@@ -110,7 +130,9 @@ def provenance():
     axis, rotation range) and the cached training/validation features. Reuse is checked
     on all VERSION_KEYS; the commit SHA is recorded so every run can be traced in git."""
     sha, dirty = git_state()
+    training_code, evaluation_code = code_parts_sha256()
     return {"git_commit": sha, "git_dirty": dirty, "code_sha256": code_sha256(),
+            "training_code_sha256": training_code, "evaluation_code_sha256": evaluation_code,
             "folds_sha256": sha256_file(FOLDS), "qc_stage_b_sha256": sha256_file(QC_B),
             "data_train_sha256": cache_sha256("train"), "data_val_sha256": cache_sha256("val"),
             "python": platform.python_version(), "numpy": np.__version__,
@@ -265,6 +287,9 @@ class MLPModel:
     def get_state(self):
         return {k: v.copy() for k, v in self.params.items()}
 
+    def set_state(self, state):
+        self.params.update({k: np.asarray(v, dtype=self.params[k].dtype) for k, v in state.items()})
+
 
 MODEL_NAMES = ("mlp", "cnn")
 
@@ -304,11 +329,13 @@ def retrieval(model, data, q_idx, g_idx):
 # ---------- one run ----------
 
 def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=None,
-        eval_every=EVAL_EVERY, log=print, schedule_steps=None):
+        eval_every=EVAL_EVERY, log=print, schedule_steps=None, final=False):
     """Train one model; evaluate every eval_every steps on (q_idx, g_idx), default
     validation queries vs all development sequences; keep the best checkpoint.
     schedule_steps: length of the cosine schedule (default: steps). Final training (D16)
-    keeps the selection-run schedule and stops after the selected number of steps."""
+    keeps the selection-run schedule and stops after the selected number of steps.
+    final=True: no validation data remains, so there is no evaluation and the trained
+    model itself is returned instead of the best checkpoint."""
     horizon = steps if schedule_steps is None else schedule_steps
     if horizon < steps:
         raise ValueError("schedule_steps must be at least steps")
@@ -319,6 +346,8 @@ def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=
     d_in = data.R[0].size
     model = model_class(model_name)(d_in, np.random.default_rng(init_ss), lr, WEIGHT_DECAY)
     a = np.deg2rad(rotation_deg)
+    if final:
+        eval_every = steps + 1
 
     curve, losses, accs = [], [], []
     best, best_step, best_state = None, None, None
@@ -355,7 +384,7 @@ def run(data, model_name, lr, tau, rotation_deg, seed, steps, q_idx=None, g_idx=
             "best": next((p for p in curve if p["step"] == best_step), None), "curve": curve,
             "minutes_train": round(t_train / 60, 3), "minutes_eval": round(t_eval / 60, 3),
             "device": model.device_info, "numpy": np.__version__,
-            "machine": platform.machine()}, best_state
+            "machine": platform.machine()}, (model if final else best_state)
 
 
 def run_path(model, fold, lr, tau, rotation_deg, seed, steps):

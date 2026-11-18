@@ -2,13 +2,14 @@
 
 Order for every model input:  canonical -> (augment, training only) -> standardise -> resample
 Statistics are learned from TRAINING data only. Test data is locked until the final
-configuration file exists (PROTOCOL.md §7.2).
+configuration file is committed to git unchanged (PROTOCOL.md §7.2, D20).
 
 Run `python -m src.pipeline` once: it caches train + val canonical features in
 data/cache/ and writes the standardisation statistics to results/feature_stats.json.
 """
 import json
 import pickle
+import subprocess
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -36,10 +37,27 @@ def qc_settings():
 
 # ---------- loading ----------
 
+def is_committed(path):
+    """True if the file is in the last commit (HEAD) exactly as it is on disk. Compares git's
+    blob ids, so line-ending settings do not matter. False if the file is missing, untracked,
+    changed after the commit, or if git is missing."""
+    path = Path(path)
+    if not path.is_file():
+        return False
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=path.parent, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    try:
+        return git("rev-parse", "--verify", "--quiet", f"HEAD:./{path.name}") == git("hash-object", path.name)
+    except (OSError, subprocess.CalledProcessError):
+        return False
+
+
 def load_split(part: str):
     """Canonical features for one split: list of (name, genre, dancer, choreo, (N, 54) array)."""
-    if part == "test" and not FINAL_CONFIG.exists():
-        raise PermissionError("Test data is locked until config/final_config.json is committed.")
+    if part == "test" and not is_committed(FINAL_CONFIG):
+        raise PermissionError("Test data is locked until config/final_config.json exists and is "
+                              "committed unchanged (`python -m src.final freeze`, then git commit).")
     cache = CACHE / f"{part}.npz"
     if cache.exists():
         c = np.load(cache, allow_pickle=False)
