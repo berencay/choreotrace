@@ -170,10 +170,11 @@ Python 3.13 with the pinned packages:
 pip install -r requirements.txt
 ```
 
-AIST++ is free for research but may not be redistributed, so `data/` is not in this
-repository. Fill in the application form and accept the
-[AIST Dance Video Database terms of use](https://aistdancedb.ongaaccel.jp/terms_of_use/)
-(commercial use needs a separate licence), then download into `data/`:
+`data/` is not in this repository. The 3D keypoints are AIST++ annotations, licensed by
+Google under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The choreography
+title list comes from the AIST Dance Video Database, whose
+[terms of use](https://aistdancedb.ongaaccel.jp/terms_of_use/) ask for an application
+form, allow free research use and prohibit redistribution. Download into `data/`:
 
 - [`keypoints3d.zip`](https://github.com/google/aistplusplus_dataset/releases/download/v1.0/keypoints3d.zip)
 - [`ignore_list.txt`](https://github.com/google/aistplusplus_dataset/releases/download/v1.0/ignore_list.txt)
