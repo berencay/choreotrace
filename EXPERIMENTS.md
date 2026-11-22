@@ -51,3 +51,63 @@ after it (result, conclusion). Results are copied from real outputs only.
 | V1 | 2026-11-18 | demo selection (registered before the test run) | Which test examples the report, README and demo page show | Examples picked after the results are seen could show only successes | **Rule:** one test query per genre, chosen from the sequence names alone: genres in alphabetical order, each genre's test queries sorted by name, index = `numpy.random.default_rng(2026).integers(n)` (one generator, drawn genre by genre). **Picked now, before any test score:** gBR_sBM_cAll_d06_mBR4_ch01, gHO_sBM_cAll_d19_mHO2_ch02, gJB_sBM_cAll_d07_mJB0_ch05, gJS_sBM_cAll_d02_mJS5_ch08, gKR_sBM_cAll_d29_mKR0_ch02, gLH_sBM_cAll_d17_mLH1_ch06, gLO_sBM_cAll_d13_mLO0_ch10, gMH_sBM_cAll_d23_mMH0_ch05, gPO_sBM_cAll_d11_mPO5_ch07, gWA_sBM_cAll_d26_mWA0_ch03. For each, the saved top-5 of M1 seed 0, M2 seed 0 and B1 are shown as they are, hits and misses alike; seed 0 is fixed here, not chosen on test. Next to the examples: the number of hits among the 10 for each method, and that method's test Hit@1. No example is added, removed or replaced after the results are seen. Two of the ten (gHO_ch02, gJS_ch08) are shared-name choreographies; they stay. An interactive demo may let users pick any of the 343 test queries; it shows the saved lists |
 | T1 result | 2026-11-18 | result of T1 (registration above unchanged) | Single test run on Beren's Mac at the freeze commit 748c2ee (tag `test-freeze`; code 50f7a4a, final models a854074), clean tree, 6.4 min. `results/test_results.json` (SHA-256 847edf15ff58…), `results/test_run_log.txt` | Gallery check passed (all registered floors); 343 queries, 30 clusters, none dropped | **Primary gallery (test + development), Hit@1 [95% CI]:** M1 0.645 [0.518, 0.762], M2 0.697 [0.609, 0.782], B1 0.682 [0.544, 0.804]; floors random 0.0068, genre-only 0.0982. **Holm family:** M1 − B1 −0.037 [−0.102, +0.025], p_Holm 0.757; M2 − B1 +0.015 [−0.087, +0.116], p_Holm 0.779; M2 − M1 +0.052 [−0.037, +0.140], p_Holm 0.757 → **no evidence of a difference** in all three; M1, M2, B1 − floor +0.547, +0.599, +0.584, p_Holm 0.0006 each → **all three above the genre-only floor**. **Against the T1 hypotheses:** RQ3 supported; RQ1 "M2 > B1" not supported; M1 vs B1 and RQ2 (registered as uncertain): no evidence of a difference. Test values below validation, as expected. **Secondary metrics (CIs only, no tests):** Hit@5 M1 0.746, M2 0.852, B1 0.726 (M2 − B1 +0.127 [+0.031, +0.227], M2 − M1 +0.107 [+0.023, +0.197], M1 − B1 +0.020 [−0.033, +0.077]); mAP M1 0.537, M2 0.599, B1 0.525 (M2 − B1 +0.074 [−0.020, +0.170]). **Seeds** (Hit@1 mean ± SD over 5): M1 0.645 ± 0.008, M2 0.697 ± 0.021 (range 0.676–0.723), so choreography sampling, not seed, dominates the uncertainty. **AUC** (all pairs / within genre; mean ± SD over seeds): M1 0.933 ± 0.005 / 0.845 ± 0.005, M2 0.981 ± 0.002 / 0.907 ± 0.006, B1 0.837 / 0.776, unconstrained DTW 0.857 / 0.788. Pooled AUC compares scores across queries: cosine similarities share one scale, DTW distances do not, so part of this gap reflects calibration across queries rather than ranking within a query. **Per genre** (3 choreographies each, descriptive): wide spread (gJS 0.96–1.00 for all methods; gJB 0.29–0.55; gKR 0.33–0.51); no method is best in every genre. **Test-only gallery** (CIs only): Hit@1 M1 0.781, M2 0.855, B1 0.755; M2 − B1 +0.100 [+0.014, +0.188], M2 − M1 +0.073 [+0.008, +0.142], M1 − B1 +0.026 [−0.029, +0.088]. **Sensitivity without the 4 shared-name choreographies** (295 queries, 26 clusters): same picture; primary-type Hit@1 M1 0.617, M2 0.679, B1 0.658, all three pairwise CIs include 0; test-only M2 − B1 +0.119 [+0.038, +0.204]. **Same-name confusion** (48 queries): top-1 is a same-name choreography of another genre for M1 1.8 per seed (3.75%), M2 0.4 (0.83%), B1 3 (6.25%), unconstrained DTW 3; every case is gHO_ch02 → gLH_ch02 (paddbre); gJB_ch04 never. **Unconstrained DTW** (descriptive): Hit@1 0.662 [0.526, 0.782]; B1 (5%) − unconstrained +0.020 [−0.034, +0.079], so the window chosen on validation gave no clear gain on test. **Demo examples (V1):** hits among the 10 — M1 seed 0: 7, M2 seed 0: 7, B1: 6 (test Hit@1 of these runs 0.653, 0.676, 0.682) |
 | P1 | 2026-11-18 | post-hoc observation (exploratory, after the test; no test run, nothing changed) | Where top-1 errors go: from the saved per-query lists and the registered Hit@1 of the two galleries | Not pre-registered. Written as a hypothesis for the discussion, not as a result | Adding the 70 development choreographies (the learned models' training data) to the gallery costs the learned models more top-1 hits than DTW. Hit@1 test-only → test + development: M2 0.855 → 0.697 (−0.157), M1 0.781 → 0.645 (−0.136), B1 0.755 → 0.682 (−0.073). A primary hit is always a test-only hit, so each drop is the share of queries whose correct test match was outranked by a development sequence. Top-1 is a development sequence for 23% (M2), 29% (M1) and 28% (B1) of queries; for DTW many of these queries were already wrong in the test-only gallery. **Hypothesis (not tested):** the learned embeddings fit the 70 training choreographies tightly (F1 training-data Hit@1 0.99–1.00), so an unseen choreography is more often pulled to a known one; DTW is not trained. Alternative: chance with 30 clusters (no interval computed for the drops). It could only be checked on validation data, as a registered exploratory experiment (validation gallery with and without the training choreographies), never on test |
+
+## Feasibility check (moved from README.md)
+
+### Feasibility check instructions (as originally written)
+
+1. Read and accept the AIST Dance Video Database terms of use:
+   https://aistdancedb.ongaaccel.jp/terms_of_use/
+2. Download into `data/` the official AIST++ 3D keypoints (876 MB) and ignore list:
+   - https://github.com/google/aistplusplus_dataset/releases/download/v1.0/keypoints3d.zip
+   - https://github.com/google/aistplusplus_dataset/releases/download/v1.0/ignore_list.txt
+3. Run:
+
+```bash
+python -m src.check_aistpp --names-from data/keypoints3d.zip --ignore data/ignore_list.txt
+```
+
+The script reads sequence names from the zip's file list (nothing is extracted or opened),
+builds the choreography-level split with a fixed seed, checks the go / no-go criteria and
+prints video links for a visual check of choreography identity (criterion 4), drawn from
+training choreographies only. Exit code 0: all criteria pass; 1: a criterion fails;
+2: the input is unreadable or partial, so no decision is made.
+
+### Feasibility decision log
+
+- **Rule (fixed before any run):** if any criterion fails on the complete data, DanceMatch
+  is dropped for the makam project; thresholds are never changed after a run.
+- **14 Nov 2026, run 1: invalid, no decision.** Input was the release's `motions.zip`, which
+  holds only 411 of the 1,408 AIST++ sequences (383 sBM, 28 sFM; 78.7 MB, not the 306 MB
+  the download page states). Thresholds unchanged.
+- **14 Nov 2026, changes before the binding run** (decided from file lists only; no
+  criterion was computed on the complete data):
+  - Data source: `keypoints3d.zip`. Its file list has all 1,408 sequences and equals the
+    official `splits/all.txt`; the 45 names in `ignore_list.txt` all belong to it. Models
+    will therefore use 3D joint positions, since SMPL motions exist for only 411 sequences.
+  - Input guard: a run on fewer or more than 1,408 names stops with exit code 2.
+  - Bug fix: the random Recall@1 floor counted the same code in another genre as a correct
+    match; it now requires the same genre and code (the genre-only floor was unaffected).
+    Floors are computed per query (correct gallery items / gallery size), then averaged.
+  - Added criterion 2c (stricter, cannot turn a failure into a pass): the
+    3 test / 1 validation / >= 6 training split must hold in every genre.
+  - Per-genre table: dancers, sequences, codes, eligible codes, train / val / test.
+- **14 Nov 2026, mirror not used:** the Hugging Face copy `yeok/danceba` (SMPL motions,
+  reported 1,365 files) has no licence file, dataset card or source revision, and its file
+  list could not be verified; the official `keypoints3d.zip` already holds all 1,408.
+- **14 Nov 2026, binding run** on the official `keypoints3d.zip` file list with
+  `ignore_list.txt` (1,408 found, 45 ignored, 1,166 sBM kept): criteria 1, 2a, 2b, 2c, 3
+  and Q3 PASS. 100 choreographies, all danced by 3 dancers; split 60 / 10 / 30;
+  343 test queries; 2,749 training pairs; test floors: random Recall@1 0.0231,
+  genre-only 0.3332 (genre + music id 0.3324, so tempo adds no shortcut).
+  Reproduced identically on Beren's Mac from the downloaded `keypoints3d.zip`.
+- **15 Nov 2026, criterion 4 PASS** (rule fixed before checking: one shared list per genre
+  AND 5/5 groups same in (a) AND 5/5 different in (b)).
+  - Title list `choreo.xlsx`: one sheet, columns GENRE / CHOREOGRAPHY / NAME, 100 rows,
+    exactly ch01–ch10 per genre, no dancer column.
+  - Visual check (Beren): gBR_ch02 twist, gHO_ch01 loose legs, gJB_ch01 chaînés,
+    gJS_ch01 positions des bras, gKR_ch01 stomp: same move for all 3 dancers; each
+    different-code video showed a different move.
+  - Found: 8 move names occur in more than one genre; handled in PROTOCOL.md.
+- **15 Nov 2026, PROTOCOL.md frozen as v1** (git tag `protocol-v1`) before any motion file was opened. Experiment log: `EXPERIMENTS.md`.
+- **16 Nov 2026, protocol v2** (git tag `protocol-v2`): Amendment A1 adopted before any learned model was trained (see PROTOCOL.md, deviation log).
