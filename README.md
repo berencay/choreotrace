@@ -16,8 +16,6 @@ are not statistically significant. The evaluation protocol was committed to git 
 any motion data was opened, later changes are logged, and the test set was evaluated
 once.
 
-The project was developed under the working title DanceMatch, which is the name used
-in `PROTOCOL.md`, `EXPERIMENTS.md` and the code.
 
 ## Data and setup
 
@@ -148,19 +146,7 @@ Full numbers: `results/test_results.json`. Every decision and run, in order:
 
 ### Checking the reported results
 
-The test was run once, from commit `748c2ee` (tag `test-freeze`). Three files record
-what was run:
-
-- `results/final_models.json`: the model manifest, with the SHA-256 of every weight
-  file, the training settings, the standardisation statistics and the provenance of the
-  training run (commit, code and data hashes, package versions).
-- `config/final_config.json`: the frozen configuration, with the selected settings of all
-  three methods, the model file hashes, and the hashes of the training code, evaluation
-  code, folds, QC output, cached features, standardisation and model manifest.
-- `results/test_results.json`: the test run's provenance (commit, code and data hashes,
-  package versions, and the hashes of the frozen configuration and the test features)
-  and every result, including per-query scores and top-five rankings, so the reported
-  metrics can be recomputed without the data or the models.
+The test was run once from commit 748c2ee (tag test-freeze); results/test_results.json holds every result and per-query ranking.
 
 ### Rerunning the pipeline
 
