@@ -177,7 +177,6 @@ differ from the ones above. Unit tests run with, for example,
 - Check the gallery observation above on validation data, as a registered experiment.
 - Use poses estimated from ordinary single-camera video. That is a different kind of
   data and would need its own protocol.
-- A small demo that runs the frozen models on any test query.
 
 ## Acknowledgements
 
